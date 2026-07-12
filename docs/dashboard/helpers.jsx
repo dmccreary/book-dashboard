@@ -23,8 +23,10 @@ function sectionProgress(section) {
   }
   if (section.tokensTarget && section.tokensDone != null) {
     // blend status-weighted target with actual done — bias to status
+    if (section.status === "published") return 1;
     const w = STATUS_WEIGHT[section.status];
-    return w;
+    const t = Math.min(1, section.tokensDone / section.tokensTarget);
+    return Math.min(1, 0.6 * w + 0.4 * t);
   }
   return STATUS_WEIGHT[section.status] || 0;
 }
@@ -84,9 +86,21 @@ function StatusPill({ status, size = "md" }) {
   );
 }
 
+function ModelBadge({ model, size = "md" }) {
+  const m = MODEL_META[model];
+  if (!m) return null;
+  return (
+    <span className={"model-badge" + (model === "opus" ? " is-opus" : "")}
+      style={{ fontSize: size === "sm" ? 10 : 11 }}
+      title={`Recommended model: ${m.label}`}>
+      {m.label}
+    </span>
+  );
+}
+
 Object.assign(window, {
   formatTokens, formatCost,
   sectionProgress, sectionTargetTokens, sectionDoneTokens,
   sectionStatusSummary, sectionRollupStatus,
-  Icon, StatusPill,
+  Icon, StatusPill, ModelBadge,
 });
