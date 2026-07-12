@@ -1,11 +1,19 @@
 [
   {
+    "slug": "agents-course",
+    "title": "Building Intelligent Agents"
+  },
+  {
     "slug": "algebra-book-status",
     "title": "Algebra Foundations"
   },
   {
     "slug": "gen-ai-book-status",
     "title": "Introduction to Generative AI"
+  },
+  {
+    "slug": "geometry-course",
+    "title": "AI Assisted Geometry"
   },
   {
     "slug": "learning-python",
