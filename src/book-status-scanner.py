@@ -61,6 +61,7 @@ FAQ_REVIEWED_COUNT = 20
 FAQ_REVIEWED_WORDS = 1500
 PER_CHAPTER_FILE_REVIEWED_FRACTION = 0.8   # quiz.md / references.md coverage
 STORIES_REVIEWED_COUNT = 3
+GUIDE_REVIEWED_WORDS = 2000     # the instructors-guide template is a long-form document
 GA4_RE = re.compile(r"G-[A-Z0-9]{6,}")
 
 STATUS_ORDER = ["not-started", "drafted", "reviewed", "published"]
@@ -345,6 +346,23 @@ def detect_reference(ctx, step, weights):
     return per_chapter_file_leaf(ctx, step, weights, "references.md")
 
 
+def detect_teachers_guide(ctx, step, weights):
+    # book-installer's instructors-guide feature writes docs/teachers-guide/
+    # (or docs/instructors-guide/ for college-level books)
+    path = next(
+        (p for p in (ctx.docs / "teachers-guide/index.md",
+                     ctx.docs / "instructors-guide/index.md") if p.exists()),
+        None,
+    )
+    if path is None:
+        return weighted_leaf(step, "not-started", weights)
+    words = word_count(path)
+    status = "reviewed" if words >= GUIDE_REVIEWED_WORDS else "drafted"
+    status = publish_if_deployed(ctx, status)
+    ctx.note(step["id"], f"{path.parent.name}/index.md, {words} words -> {status}")
+    return prose_leaf(ctx, step, path, status)
+
+
 def detect_book_metrics(ctx, step, weights):
     path = ctx.docs / "learning-graph/book-metrics.json"
     if not path.exists():
@@ -404,6 +422,7 @@ DETECTORS = {
     "faq": detect_faq,
     "quiz": detect_quiz,
     "reference": detect_reference,
+    "teachers-guide": detect_teachers_guide,
     "book-metrics": detect_book_metrics,
     "publish": detect_publish,
     "stories": detect_stories,

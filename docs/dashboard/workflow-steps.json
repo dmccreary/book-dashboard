@@ -167,6 +167,18 @@
       "tokensTargetDefault": 20000
     },
     {
+      "id": "teachers-guide",
+      "name": "Teacher's Guide",
+      "short": "Guide",
+      "description": "A comprehensive instructor's guide covering every feature of the book: how to use chapters, MicroSims, glossary, FAQ, quizzes, and references in the classroom, plus pacing tips, LMS embedding, licensing in plain English, customization, and analytics. Assumes no prior technical knowledge.",
+      "phase": 5,
+      "dependsOn": ["chapter-content", "quiz"],
+      "skill": "book-installer",
+      "model": "sonnet-5",
+      "gate": "At least some chapter content written",
+      "tokensTargetDefault": 15000
+    },
+    {
       "id": "book-metrics",
       "name": "Book Metrics",
       "short": "Metrics",

@@ -135,6 +135,11 @@
       "tokensTarget": 8000,
       "tokensDone": 3000
     },
+    "teachers-guide": {
+      "status": "not-started",
+      "tokensTarget": 15000,
+      "tokensDone": 0
+    },
     "book-metrics": {
       "status": "not-started",
       "tokensTarget": 2000,

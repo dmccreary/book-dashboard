@@ -97,6 +97,11 @@
       "tokensTarget": 8000,
       "tokensDone": 0
     },
+    "teachers-guide": {
+      "status": "not-started",
+      "tokensTarget": 15000,
+      "tokensDone": 0
+    },
     "stories": {
       "status": "not-started",
       "tokensTarget": 36000,

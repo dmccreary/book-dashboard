@@ -126,7 +126,7 @@ Authoritative shared definition; one file for all books.
 }
 ```
 
-The 14 steps mirror the /ibook runbook: scaffold, course-description, learning-graph, chapter-structure, chapter-content (aggregate `ch`), chapter-images (optional), microsims (aggregate `sim`), glossary, faq, quiz, reference, book-metrics, publish, stories (optional).
+The 15 steps mirror the /ibook runbook plus the instructor's-guide feature: scaffold, course-description, learning-graph, chapter-structure, chapter-content (aggregate `ch`), chapter-images (optional), microsims (aggregate `sim`), glossary, faq, quiz, reference, teachers-guide, book-metrics, publish, stories (optional). The teachers-guide step is produced by book-installer's `instructors-guide` feature, which writes `docs/teachers-guide/index.md` (or `docs/instructors-guide/index.md` for college-level books).
 
 **Constraints (CON-WS-*):**
 - **CON-WS-1:** Every `id` MUST be unique within `steps`.
@@ -458,3 +458,4 @@ The following are intentionally **not** part of v1 and SHOULD NOT be built witho
 |---|---|---|---|
 | Draft v1 | 2026-05-06 | Claude (per Dan's request) | Initial specification capturing the v1 implementation. |
 | Draft v2 | 2026-07-12 | Claude (per Dan's request) | Aligned the workflow model to the /ibook runbook (14 steps with phase/skill/model/gate/optional/tokensTargetDefault; CON-WS-7..9). Loader passthrough + new globals (DM-1/DM-2) and unknown-id warning (CON-BS-1). Leaf progress blend formula (FR-PROG-2), phase row and separators (FR-PROG-7/8), model/skill/gate detail rows (FR-DETAIL-5), dependency-gated + optional-last next-task (FR-NEXT-7/8). New §6.12 status scanner (FR-SCAN-1..8) and constraint C-7. |
+| Draft v2.1 | 2026-07-12 | Claude (per Dan's request) | Teacher's Guide restored as a required Phase-5 step (15 steps total). It was dropped in v2 on the mistaken belief no skill produces it; book-installer's instructors-guide feature writes `docs/teachers-guide/index.md` (or `docs/instructors-guide/`). Scanner gained a matching detector. |

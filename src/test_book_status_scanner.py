@@ -169,6 +169,27 @@ class TestShapeConformance(unittest.TestCase):
         self.assertEqual(set(STEP_IDS) - set(scanner.DETECTORS), set())
 
 
+class TestTeachersGuide(unittest.TestCase):
+    def test_both_directory_conventions_detected(self):
+        for dirname in ("teachers-guide", "instructors-guide"):
+            with tempfile.TemporaryDirectory() as tmp:
+                repo = make_repo(tmp, files=SCAFFOLD_FILES + [
+                    (f"docs/{dirname}/index.md", "# Guide\n\n" + "word " * 2500),
+                ])
+                result = scanner.scan(repo, workflow=WORKFLOW)
+                self.assertEqual(
+                    result["sections"]["teachers-guide"]["status"], "reviewed", dirname
+                )
+
+    def test_short_guide_is_drafted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = make_repo(tmp, files=SCAFFOLD_FILES + [
+                ("docs/teachers-guide/index.md", "# Guide\n\nstub"),
+            ])
+            result = scanner.scan(repo, workflow=WORKFLOW)
+            self.assertEqual(result["sections"]["teachers-guide"]["status"], "drafted")
+
+
 class TestDeterminism(unittest.TestCase):
     def test_two_runs_identical(self):
         with tempfile.TemporaryDirectory() as tmp:
