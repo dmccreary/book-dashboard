@@ -1134,3 +1134,81 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: var(--bg-muted);
 }
 .btn.accent svg { width: 13px; height: 13px; }
+
+/* ── Phase grouping row (above the progress track) ────── */
+.phase-row {
+  display: flex;
+  margin-bottom: 8px;
+  height: 16px;
+}
+.phase-cell {
+  flex-grow: var(--w, 1);
+  flex-basis: 0;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--c-gray-500);
+  border-left: 1px solid var(--c-gray-200);
+  padding-left: 7px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.phase-cell:first-child { border-left: none; padding-left: 0; }
+.phase-cell .phase-num { font-weight: 600; color: var(--c-gray-600); }
+.phase-cell .phase-name { overflow: hidden; text-overflow: ellipsis; }
+
+/* phase boundaries + sliver protection on the track */
+.seg { min-width: 10px; }
+.seg.is-phase-end { border-right: 2px solid var(--bg); }
+
+/* ── Model badge ──────────────────────────────────────── */
+.model-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 500;
+  background: var(--c-gray-75);
+  color: var(--c-gray-600);
+  border: 1px solid var(--c-gray-200);
+  white-space: nowrap;
+}
+.model-badge.is-opus {
+  background: color-mix(in srgb, var(--c-accent) 8%, var(--bg));
+  color: var(--c-accent-700);
+  border-color: color-mix(in srgb, var(--c-accent) 30%, transparent);
+}
+
+/* optional-step pill (DetailPanel header) */
+.optional-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  color: var(--c-gray-500);
+  border: 1px dashed var(--c-gray-300);
+}
+
+/* skill name in DetailPanel + next-task modal */
+.skill-name {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  background: var(--c-gray-75);
+  border: 1px solid var(--c-gray-200);
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+
+/* skill/gate line in the run-next-task modal */
+.rn-skill-row {
+  margin: -6px 0 16px;
+  font-size: 12.5px;
+  color: var(--c-gray-600);
+}
+.rn-skill-row .rn-gate { color: var(--c-gray-500); }

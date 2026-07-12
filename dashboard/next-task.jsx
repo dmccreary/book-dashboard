@@ -2,46 +2,73 @@
 
 const { useState: useStateN, useMemo: useMemoN, useEffect: useEffectN } = React;
 
+// A section that hasn't started yet must wait until every dependency clears
+// the gate threshold (GATES.minDependencyProgress, e.g. FAQ waits for 30% of
+// chapters). Work already in flight is never blocked.
+function sectionEligible(s) {
+  const started = s.children
+    ? s.children.some(c => c.status !== "not-started")
+    : s.status !== "not-started";
+  if (started) return true;
+  const min = (window.GATES && GATES.minDependencyProgress) || 0;
+  return (s.dependsOn || []).every(depId => {
+    const dep = window.SECTIONS.find(x => x.id === depId);
+    return !dep || sectionProgress(dep) >= min;
+  });
+}
+
 function pickNextTask() {
   // priority: drafted > not-started; within that, first encountered in section order.
   // For aggregate sections, pick the first non-published child.
+  // Required sections are scanned first; optional ones only when nothing required is pending.
   const pri = { "drafted": 0, "reviewed": 1, "not-started": 2, "published": 99 };
-  let best = null;
-  let bestPri = 99;
-  window.SECTIONS.forEach(s => {
-    if (s.children) {
-      s.children.forEach(c => {
-        if (c.status === "published") return;
-        const p = pri[c.status];
+  const scan = (sections) => {
+    let best = null;
+    let bestPri = 99;
+    sections.forEach(s => {
+      if (!sectionEligible(s)) return;
+      if (s.children) {
+        s.children.forEach(c => {
+          if (c.status === "published") return;
+          const p = pri[c.status];
+          if (p < bestPri) {
+            bestPri = p;
+            best = {
+              id: `${s.id}/${c.id}`,
+              section: s.short || s.name,
+              sectionId: s.id,
+              title: c.title,
+              status: c.status,
+              tokens: Math.round(c.tokens * (1 - STATUS_WEIGHT[c.status])),
+              skill: s.skill,
+              model: s.model,
+              gate: s.gate,
+            };
+          }
+        });
+      } else if (s.status !== "published") {
+        const p = pri[s.status];
         if (p < bestPri) {
           bestPri = p;
           best = {
-            id: `${s.id}/${c.id}`,
+            id: s.id,
             section: s.short || s.name,
             sectionId: s.id,
-            title: c.title,
-            status: c.status,
-            tokens: Math.round(c.tokens * (1 - STATUS_WEIGHT[c.status])),
+            title: s.name,
+            status: s.status,
+            tokens: Math.round(sectionTargetTokens(s) * (1 - STATUS_WEIGHT[s.status])),
+            description: s.description,
+            skill: s.skill,
+            model: s.model,
+            gate: s.gate,
           };
         }
-      });
-    } else if (s.status !== "published") {
-      const p = pri[s.status];
-      if (p < bestPri) {
-        bestPri = p;
-        best = {
-          id: s.id,
-          section: s.short || s.name,
-          sectionId: s.id,
-          title: s.name,
-          status: s.status,
-          tokens: Math.round(sectionTargetTokens(s) * (1 - STATUS_WEIGHT[s.status])),
-          description: s.description,
-        };
       }
-    }
-  });
-  return best;
+    });
+    return best;
+  };
+  return scan(window.SECTIONS.filter(s => !s.optional))
+      || scan(window.SECTIONS.filter(s => s.optional));
 }
 
 // Get a description for the task (use section description for child tasks)
@@ -84,6 +111,7 @@ function RunNextTaskButton({ task, onOpen }) {
           <span>Run next task</span>
           <span className="next-task-section">{task.section}</span>
           <StatusPill status={task.status} size="sm" />
+          <ModelBadge model={task.model} size="sm" />
         </div>
         <div className="next-task-title">{task.title}</div>
         <div className="next-task-desc">{taskDescription(task).slice(0, 140)}{taskDescription(task).length > 140 ? "…" : ""}</div>
@@ -136,9 +164,19 @@ function RunNextTaskModal({ open, onClose, task, plan }) {
           <div className="rn-status-row">
             <StatusPill status={task.status} />
             <span className="rn-status-meta">→ Drafted, ready for the model</span>
+            <span style={{flex: 1}}></span>
+            <ModelBadge model={task.model} />
           </div>
 
           <p className="rn-desc">{description}</p>
+
+          {task.skill && (
+            <div className="rn-skill-row">
+              Run with the <code className="skill-name">{task.skill}</code> skill
+              {task.model && MODEL_META[task.model] ? ` · ${MODEL_META[task.model].label}` : ""}
+              {task.gate ? <span className="rn-gate"> · Gate: {task.gate}</span> : null}
+            </div>
+          )}
 
           <div className="rn-stats">
             <div className="rn-stat">

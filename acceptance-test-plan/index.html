@@ -1,0 +1,2907 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A React-based dashboard for tracking book-writing progress">
+      
+      
+        <meta name="author" content="Dan McCreary">
+      
+      
+      
+        <link rel="prev" href="../dashboard-specification/">
+      
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.43">
+    
+    
+      
+        <title>Acceptance Test Plan - Book Progress Dashboard</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.0253249f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#book-progress-dashboard-acceptance-test-plan" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Book Progress Dashboard" class="md-header__button md-logo" aria-label="Book Progress Dashboard" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Book Progress Dashboard
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Acceptance Test Plan
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Book Progress Dashboard" class="md-nav__button md-logo" aria-label="Book Progress Dashboard" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Book Progress Dashboard
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dashboard/book-dashboard.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Dashboard
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dashboard-specification/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Specification
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Acceptance Test Plan
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Acceptance Test Plan
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-test-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Test Environment
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-smoke-tests-system-boot" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Smoke Tests — System Boot
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Smoke Tests — System Boot">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-smoke-1-cold-load-shows-a-populated-dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-SMOKE-1: Cold load shows a populated dashboard
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-smoke-2-no-js-errors-during-normal-interaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-SMOKE-2: No JS errors during normal interaction
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-book-loading-and-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Book Loading and Selection
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Book Loading and Selection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-load-1-default-book-loads-when-no-query-param-is-present" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-LOAD-1: Default book loads when no query param is present
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-load-2-book-parameter-selects-a-non-default-book" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-LOAD-2: ?book= parameter selects a non-default book
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-load-3-selector-populated-from-manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-LOAD-3: Selector populated from manifest
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-load-4-choosing-a-book-navigates-and-reloads" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-LOAD-4: Choosing a book navigates and reloads
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-load-5-selector-hides-for-single-book-deployments" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-LOAD-5: Selector hides for single-book deployments
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-load-6-unknown-slug-fails-loudly" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-LOAD-6: Unknown slug fails loudly
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-status-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Status Lifecycle
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Status Lifecycle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-status-1-status-palette-is-visually-distinct" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-STATUS-1: Status palette is visually distinct
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-status-2-aggregate-rollup-all-published-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-STATUS-2: Aggregate rollup — all-published case
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-status-3-aggregate-rollup-all-not-started-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-STATUS-3: Aggregate rollup — all-not-started case
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-status-4-aggregate-rollup-mixed-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-STATUS-4: Aggregate rollup — mixed case
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-header" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Header
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Header">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-header-1-title-and-subtitle-render-from-project-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-HEADER-1: Title and subtitle render from project metadata
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-header-2-overall-percent-matches-manual-computation" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-HEADER-2: Overall percent matches manual computation
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-progress-bar" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Progress Bar
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Progress Bar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-prog-1-segment-widths-sum-to-100" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-PROG-1: Segment widths sum to 100%
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-prog-2-segment-fill-matches-sectionprogress" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-PROG-2: Segment fill matches sectionProgress
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-prog-6-phase-row-groups-consecutive-same-phase-segments" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-PROG-6: Phase row groups consecutive same-phase segments
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-prog-7-phase-separators-and-sliver-clickability" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-PROG-7: Phase separators and sliver clickability
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-prog-3-click-selects-click-again-deselects" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-PROG-3: Click selects, click-again deselects
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-prog-4-segment-labels-mirror-segment-widths-and-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-PROG-4: Segment labels mirror segment widths and selection
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-prog-5-legend-lists-all-four-statuses" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-PROG-5: Legend lists all four statuses
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-summary-cards" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Summary Cards
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Summary Cards">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-summary-1-overall-card-shows-percent-and-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-SUMMARY-1: Overall card shows percent and tokens
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-summary-2-token-budget-card-hides-when-tokens-are-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-SUMMARY-2: Token-budget card hides when tokens are off
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-summary-3-sessions-left-toggles-with-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-SUMMARY-3: Sessions-left toggles with plan
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-overview-grid-and-detail-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Overview Grid and Detail Panel
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Overview Grid and Detail Panel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-detail-1-overview-grid-is-the-default-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DETAIL-1: Overview Grid is the default view
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-detail-2-tile-click-selects-the-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DETAIL-2: Tile click selects the section
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-detail-3-leaf-detail-panel-renders-all-stats" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DETAIL-3: Leaf detail panel renders all stats
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-detail-4-aggregate-detail-panel-renders-status-counts-and-child-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DETAIL-4: Aggregate detail panel renders status counts and child list
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-detail-5-switching-sections-collapses-child-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DETAIL-5: Switching sections collapses child list
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-detail-6-back-link-returns-to-overview-grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DETAIL-6: Back-link returns to Overview Grid
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-detail-7-model-skill-gate-and-phase-rows-render" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DETAIL-7: Model, skill, gate, and phase rows render
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-run-next-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Run Next Task
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Run Next Task">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-next-1-card-surfaces-a-recommended-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-NEXT-1: Card surfaces a recommended task
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-next-2-priority-drafted-before-not-started" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-NEXT-2: Priority — drafted before not-started
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-next-3-priority-section-order-tiebreaks" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-NEXT-3: Priority — section order tiebreaks
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-next-4-all-published-shows-celebration" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-NEXT-4: All-published shows celebration
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-next-5-modal-opens-with-cost-projections" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-NEXT-5: Modal opens with cost projections
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-next-6-modal-closes-via-close-button-click-outside-escape" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-NEXT-6: Modal closes via close button, click outside, Escape
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-next-7-dependency-gate-blocks-not-started-downstream-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-NEXT-7: Dependency gate blocks not-started downstream steps
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-next-8-optional-steps-recommended-last" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-NEXT-8: Optional steps recommended last
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-burn-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Burn Tokens
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Burn Tokens">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-burn-1-rail-surfaces-a-burn-button" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-BURN-1: Rail surfaces a Burn button
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-burn-2-modal-lists-every-pending-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-BURN-2: Modal lists every pending task
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-burn-3-header-stats-render-correctly" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-BURN-3: Header stats render correctly
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-burn-4-mode-selection-is-sticky-during-a-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-BURN-4: Mode selection is sticky during a session
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-burn-5-over-budget-warning" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-BURN-5: Over-budget warning
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-burn-6-parallel-burn-animation-completes-within-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-BURN-6: Parallel burn animation completes within window
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-burn-7-sequential-burn-runs-tasks-in-series" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-BURN-7: Sequential burn runs tasks in series
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-burn-8-urgency-styling-under-30-minutes" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-BURN-8: Urgency styling under 30 minutes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-burn-9-modal-closes-via-all-three-paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-BURN-9: Modal closes via all three paths
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-tweaks" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Tweaks
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Tweaks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-tweak-1-tokens-toggle-hides-cost-callouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-TWEAK-1: Tokens toggle hides cost callouts
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-tweak-2-density-toggle-changes-spacing" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-TWEAK-2: Density toggle changes spacing
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-tweak-3-plan-toggle-ripples-through-summary-card-and-modals" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-TWEAK-3: Plan toggle ripples through summary card and modals
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-data-model-and-loader" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. Data Model and Loader
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Data Model and Loader">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-data-1-all-required-globals-are-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DATA-1: All required globals are set
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-data-2-section-order-matches-workflow-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DATA-2: Section order matches workflow order
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-data-3-missing-book-sections-default-to-safe-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DATA-3: Missing book sections default to safe values
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-data-7-unknown-section-ids-warn-but-do-not-break" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DATA-7: Unknown section ids warn but do not break
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-data-4-child-ids-synthesize-from-prefix-n" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DATA-4: Child IDs synthesize from prefix + n
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-data-5-status-weights-are-monotonic" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DATA-5: Status weights are monotonic
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-data-6-dag-has-no-cycles" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DATA-6: DAG has no cycles
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-url-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. URL State
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. URL State">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-url-1-book-round-trips-through-reload" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-URL-1: ?book= round-trips through reload
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-url-2-section-selection-is-not-in-the-url" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-URL-2: Section selection is not in the URL
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-build-pipeline-mkdocs-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      14. Build Pipeline (MkDocs Hook)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. Build Pipeline (MkDocs Hook)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-build-1-hook-regenerates-manifest-on-mkdocs-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-BUILD-1: Hook regenerates manifest on mkdocs build
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-build-2-hook-is-idempotent" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-BUILD-2: Hook is idempotent
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-build-3-hook-tolerates-missing-book-data-directory" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-BUILD-3: Hook tolerates missing book-data/ directory
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-build-4-title-fallback-when-projecttitle-missing" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-BUILD-4: Title fallback when project.title missing
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-non-functional" class="md-nav__link">
+    <span class="md-ellipsis">
+      15. Non-Functional
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. Non-Functional">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-nfr-1-modal-semantics-meet-baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-NFR-1: Modal semantics meet baseline
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-nfr-2-selector-is-keyboard-accessible" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-NFR-2: Selector is keyboard-accessible
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-nfr-3-cross-browser-parity" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-NFR-3: Cross-browser parity
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-nfr-4-static-server-portability" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-NFR-4: Static-server portability
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-nfr-5-sri-hashes-match" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-NFR-5: SRI hashes match
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-cost-budget-sanity-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      16. Cost / Budget Sanity Checks
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="16. Cost / Budget Sanity Checks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-cb-1-dollar-cost-matches-token-times-rate-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-CB-1: Dollar cost matches token-times-rate formula
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-cb-2-sessions-left-math-matches" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-CB-2: Sessions-left math matches
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-status-scanner" class="md-nav__link">
+    <span class="md-ellipsis">
+      17. Status Scanner
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17. Status Scanner">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-scan-1-cli-contract-and-dry-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-SCAN-1: CLI contract and dry run
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-scan-2-determinism" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-SCAN-2: Determinism
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-scan-3-real-repo-plausibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-SCAN-3: Real-repo plausibility
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-scan-4-written-output-feeds-the-dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-SCAN-4: Written output feeds the dashboard
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-scan-5-emptynear-empty-repo-degrades-gracefully" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-SCAN-5: Empty/near-empty repo degrades gracefully
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-scan-6-workflowdetector-drift-fails-loudly" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-SCAN-6: Workflow/detector drift fails loudly
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-test-execution-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      18. Test Execution Checklist
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-change-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      19. Change Log
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-test-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Test Environment
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-smoke-tests-system-boot" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Smoke Tests — System Boot
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Smoke Tests — System Boot">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-smoke-1-cold-load-shows-a-populated-dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-SMOKE-1: Cold load shows a populated dashboard
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-smoke-2-no-js-errors-during-normal-interaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-SMOKE-2: No JS errors during normal interaction
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-book-loading-and-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Book Loading and Selection
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Book Loading and Selection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-load-1-default-book-loads-when-no-query-param-is-present" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-LOAD-1: Default book loads when no query param is present
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-load-2-book-parameter-selects-a-non-default-book" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-LOAD-2: ?book= parameter selects a non-default book
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-load-3-selector-populated-from-manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-LOAD-3: Selector populated from manifest
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-load-4-choosing-a-book-navigates-and-reloads" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-LOAD-4: Choosing a book navigates and reloads
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-load-5-selector-hides-for-single-book-deployments" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-LOAD-5: Selector hides for single-book deployments
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-load-6-unknown-slug-fails-loudly" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-LOAD-6: Unknown slug fails loudly
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-status-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Status Lifecycle
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Status Lifecycle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-status-1-status-palette-is-visually-distinct" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-STATUS-1: Status palette is visually distinct
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-status-2-aggregate-rollup-all-published-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-STATUS-2: Aggregate rollup — all-published case
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-status-3-aggregate-rollup-all-not-started-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-STATUS-3: Aggregate rollup — all-not-started case
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-status-4-aggregate-rollup-mixed-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-STATUS-4: Aggregate rollup — mixed case
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-header" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Header
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Header">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-header-1-title-and-subtitle-render-from-project-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-HEADER-1: Title and subtitle render from project metadata
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-header-2-overall-percent-matches-manual-computation" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-HEADER-2: Overall percent matches manual computation
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-progress-bar" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Progress Bar
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Progress Bar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-prog-1-segment-widths-sum-to-100" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-PROG-1: Segment widths sum to 100%
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-prog-2-segment-fill-matches-sectionprogress" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-PROG-2: Segment fill matches sectionProgress
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-prog-6-phase-row-groups-consecutive-same-phase-segments" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-PROG-6: Phase row groups consecutive same-phase segments
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-prog-7-phase-separators-and-sliver-clickability" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-PROG-7: Phase separators and sliver clickability
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-prog-3-click-selects-click-again-deselects" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-PROG-3: Click selects, click-again deselects
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-prog-4-segment-labels-mirror-segment-widths-and-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-PROG-4: Segment labels mirror segment widths and selection
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-prog-5-legend-lists-all-four-statuses" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-PROG-5: Legend lists all four statuses
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-summary-cards" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Summary Cards
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Summary Cards">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-summary-1-overall-card-shows-percent-and-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-SUMMARY-1: Overall card shows percent and tokens
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-summary-2-token-budget-card-hides-when-tokens-are-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-SUMMARY-2: Token-budget card hides when tokens are off
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-summary-3-sessions-left-toggles-with-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-SUMMARY-3: Sessions-left toggles with plan
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-overview-grid-and-detail-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Overview Grid and Detail Panel
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Overview Grid and Detail Panel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-detail-1-overview-grid-is-the-default-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DETAIL-1: Overview Grid is the default view
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-detail-2-tile-click-selects-the-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DETAIL-2: Tile click selects the section
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-detail-3-leaf-detail-panel-renders-all-stats" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DETAIL-3: Leaf detail panel renders all stats
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-detail-4-aggregate-detail-panel-renders-status-counts-and-child-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DETAIL-4: Aggregate detail panel renders status counts and child list
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-detail-5-switching-sections-collapses-child-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DETAIL-5: Switching sections collapses child list
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-detail-6-back-link-returns-to-overview-grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DETAIL-6: Back-link returns to Overview Grid
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-detail-7-model-skill-gate-and-phase-rows-render" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DETAIL-7: Model, skill, gate, and phase rows render
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-run-next-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Run Next Task
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Run Next Task">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-next-1-card-surfaces-a-recommended-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-NEXT-1: Card surfaces a recommended task
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-next-2-priority-drafted-before-not-started" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-NEXT-2: Priority — drafted before not-started
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-next-3-priority-section-order-tiebreaks" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-NEXT-3: Priority — section order tiebreaks
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-next-4-all-published-shows-celebration" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-NEXT-4: All-published shows celebration
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-next-5-modal-opens-with-cost-projections" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-NEXT-5: Modal opens with cost projections
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-next-6-modal-closes-via-close-button-click-outside-escape" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-NEXT-6: Modal closes via close button, click outside, Escape
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-next-7-dependency-gate-blocks-not-started-downstream-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-NEXT-7: Dependency gate blocks not-started downstream steps
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-next-8-optional-steps-recommended-last" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-NEXT-8: Optional steps recommended last
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-burn-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Burn Tokens
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Burn Tokens">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-burn-1-rail-surfaces-a-burn-button" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-BURN-1: Rail surfaces a Burn button
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-burn-2-modal-lists-every-pending-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-BURN-2: Modal lists every pending task
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-burn-3-header-stats-render-correctly" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-BURN-3: Header stats render correctly
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-burn-4-mode-selection-is-sticky-during-a-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-BURN-4: Mode selection is sticky during a session
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-burn-5-over-budget-warning" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-BURN-5: Over-budget warning
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-burn-6-parallel-burn-animation-completes-within-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-BURN-6: Parallel burn animation completes within window
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-burn-7-sequential-burn-runs-tasks-in-series" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-BURN-7: Sequential burn runs tasks in series
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-burn-8-urgency-styling-under-30-minutes" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-BURN-8: Urgency styling under 30 minutes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-burn-9-modal-closes-via-all-three-paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-BURN-9: Modal closes via all three paths
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-tweaks" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Tweaks
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Tweaks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-tweak-1-tokens-toggle-hides-cost-callouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-TWEAK-1: Tokens toggle hides cost callouts
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-tweak-2-density-toggle-changes-spacing" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-TWEAK-2: Density toggle changes spacing
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-tweak-3-plan-toggle-ripples-through-summary-card-and-modals" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-TWEAK-3: Plan toggle ripples through summary card and modals
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-data-model-and-loader" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. Data Model and Loader
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Data Model and Loader">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-data-1-all-required-globals-are-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DATA-1: All required globals are set
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-data-2-section-order-matches-workflow-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DATA-2: Section order matches workflow order
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-data-3-missing-book-sections-default-to-safe-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DATA-3: Missing book sections default to safe values
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-data-7-unknown-section-ids-warn-but-do-not-break" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DATA-7: Unknown section ids warn but do not break
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-data-4-child-ids-synthesize-from-prefix-n" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DATA-4: Child IDs synthesize from prefix + n
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-data-5-status-weights-are-monotonic" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DATA-5: Status weights are monotonic
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-data-6-dag-has-no-cycles" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-DATA-6: DAG has no cycles
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-url-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. URL State
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. URL State">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-url-1-book-round-trips-through-reload" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-URL-1: ?book= round-trips through reload
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-url-2-section-selection-is-not-in-the-url" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-URL-2: Section selection is not in the URL
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-build-pipeline-mkdocs-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      14. Build Pipeline (MkDocs Hook)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. Build Pipeline (MkDocs Hook)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-build-1-hook-regenerates-manifest-on-mkdocs-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-BUILD-1: Hook regenerates manifest on mkdocs build
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-build-2-hook-is-idempotent" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-BUILD-2: Hook is idempotent
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-build-3-hook-tolerates-missing-book-data-directory" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-BUILD-3: Hook tolerates missing book-data/ directory
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-build-4-title-fallback-when-projecttitle-missing" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-BUILD-4: Title fallback when project.title missing
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-non-functional" class="md-nav__link">
+    <span class="md-ellipsis">
+      15. Non-Functional
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. Non-Functional">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-nfr-1-modal-semantics-meet-baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-NFR-1: Modal semantics meet baseline
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-nfr-2-selector-is-keyboard-accessible" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-NFR-2: Selector is keyboard-accessible
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-nfr-3-cross-browser-parity" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-NFR-3: Cross-browser parity
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-nfr-4-static-server-portability" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-NFR-4: Static-server portability
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-nfr-5-sri-hashes-match" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-NFR-5: SRI hashes match
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-cost-budget-sanity-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      16. Cost / Budget Sanity Checks
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="16. Cost / Budget Sanity Checks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-cb-1-dollar-cost-matches-token-times-rate-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-CB-1: Dollar cost matches token-times-rate formula
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-cb-2-sessions-left-math-matches" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-CB-2: Sessions-left math matches
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-status-scanner" class="md-nav__link">
+    <span class="md-ellipsis">
+      17. Status Scanner
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17. Status Scanner">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-scan-1-cli-contract-and-dry-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-SCAN-1: CLI contract and dry run
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-scan-2-determinism" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-SCAN-2: Determinism
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-scan-3-real-repo-plausibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-SCAN-3: Real-repo plausibility
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-scan-4-written-output-feeds-the-dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-SCAN-4: Written output feeds the dashboard
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-scan-5-emptynear-empty-repo-degrades-gracefully" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-SCAN-5: Empty/near-empty repo degrades gracefully
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-scan-6-workflowdetector-drift-fails-loudly" class="md-nav__link">
+    <span class="md-ellipsis">
+      AT-SCAN-6: Workflow/detector drift fails loudly
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-test-execution-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      18. Test Execution Checklist
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-change-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      19. Change Log
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="book-progress-dashboard-acceptance-test-plan">Book Progress Dashboard — Acceptance Test Plan</h1>
+<p><strong>Status:</strong> Draft v2
+<strong>Traces to:</strong> <a href="../dashboard-specification/">dashboard-specification.md</a></p>
+<p>This plan exists so a reviewer can hand-validate every requirement in the specification before approving a release. Every test cites the requirement(s) it covers — when a test fails, you can read the cited requirement, decide whether the test or the spec is wrong, and update accordingly. Tests that no longer trace to a numbered requirement are stale and should be removed or rewritten.</p>
+<p>Test format:</p>
+<blockquote>
+<p><strong>AT-XXX-N:</strong> <em>Short title</em>
+<strong>Traces to:</strong> FR-… / CON-… / DM-… / NFR-…
+<strong>Preconditions:</strong> …
+<strong>Steps:</strong> …
+<strong>Expected:</strong> …</p>
+</blockquote>
+<p>A test passes only when every expected outcome is observed exactly as described.</p>
+<hr />
+<h2 id="1-test-environment">1. Test Environment</h2>
+<p>The plan assumes:</p>
+<ul>
+<li>The repo is checked out with three book status files plus the autogenerated <code>books.json</code> manifest:</li>
+<li><code>gen-ai-book-status.json</code> — hand-crafted mock, mid-flight (exercises mixed statuses)</li>
+<li><code>algebra-book-status.json</code> — hand-crafted mock, staged early (&lt;30% chapters, exercises gate blocking)</li>
+<li><code>learning-python.json</code> — generated by the status scanner from the real <code>learning-python</code> repo</li>
+<li>The workflow defines <strong>15 steps</strong> across phases P0–P7 (see spec §5.1).</li>
+<li><code>mkdocs serve</code> is running. Locally the site is served at the root, so the dashboard page is <code>http://127.0.0.1:8000/dashboard/book-dashboard.html</code> (on GitHub Pages the repo name prefixes the path).</li>
+<li>Browser DevTools are available for inspecting the Network tab, Console, and DOM.</li>
+<li>A modern Chromium-based browser is the primary target; Safari and Firefox are spot-checked.</li>
+<li>Scanner tests (§17) additionally need <code>python3</code> and, for the real-repo smoke test, a sibling checkout of an intelligent-textbook repo (e.g. <code>~/Documents/ws/learning-python</code>).</li>
+</ul>
+<p>A test that requires a different state (a missing manifest entry, a malformed JSON, etc.) declares it explicitly under <strong>Preconditions</strong>.</p>
+<hr />
+<h2 id="2-smoke-tests-system-boot">2. Smoke Tests — System Boot</h2>
+<h3 id="at-smoke-1-cold-load-shows-a-populated-dashboard"><strong>AT-SMOKE-1:</strong> Cold load shows a populated dashboard</h3>
+<p><strong>Traces to:</strong> FR-LOAD-1, FR-LOAD-3, DM-1, DM-4, NFR-PERF-1
+<strong>Preconditions:</strong> No <code>?book=</code> in URL.
+<strong>Steps:</strong>
+1. Open <code>http://127.0.0.1:8000/dashboard/book-dashboard.html</code> with DevTools Network tab recording.
+2. Wait for the dashboard to render.
+<strong>Expected:</strong>
+- Network shows 200 responses for <code>workflow-steps.json</code>, <code>../book-data/books.json</code>, and <code>../book-data/gen-ai-book-status.json</code>.
+- The page shows "Introduction to Generative AI" as the H1.
+- Time from request start to first paint of the H1 is under 2 seconds.
+- Console has no uncaught errors.</p>
+<h3 id="at-smoke-2-no-js-errors-during-normal-interaction"><strong>AT-SMOKE-2:</strong> No JS errors during normal interaction</h3>
+<p><strong>Traces to:</strong> NFR-PERF-1, NFR-PORT-1
+<strong>Preconditions:</strong> Dashboard loaded.
+<strong>Steps:</strong>
+1. Click each progress segment.
+2. Open and close the Run Next Task modal.
+3. Open and close the Burn Tokens modal.
+<strong>Expected:</strong> Console remains free of red errors throughout.</p>
+<hr />
+<h2 id="3-book-loading-and-selection">3. Book Loading and Selection</h2>
+<h3 id="at-load-1-default-book-loads-when-no-query-param-is-present"><strong>AT-LOAD-1:</strong> Default book loads when no query param is present</h3>
+<p><strong>Traces to:</strong> FR-LOAD-3
+<strong>Preconditions:</strong> None.
+<strong>Steps:</strong> Open <code>book-dashboard.html</code> with no query string.
+<strong>Expected:</strong> <code>gen-ai-book-status.json</code> is fetched and its <code>project.title</code> ("Introduction to Generative AI") appears as the H1.</p>
+<h3 id="at-load-2-book-parameter-selects-a-non-default-book"><strong>AT-LOAD-2:</strong> <code>?book=</code> parameter selects a non-default book</h3>
+<p><strong>Traces to:</strong> FR-LOAD-2, FR-URL-1
+<strong>Preconditions:</strong> <code>algebra-book-status.json</code> exists in <code>book-data/</code>.
+<strong>Steps:</strong> Open <code>book-dashboard.html?book=algebra-book-status</code>.
+<strong>Expected:</strong> H1 shows "Algebra Foundations". Network tab shows <code>algebra-book-status.json</code> was fetched (not the gen-AI file).</p>
+<h3 id="at-load-3-selector-populated-from-manifest"><strong>AT-LOAD-3:</strong> Selector populated from manifest</h3>
+<p><strong>Traces to:</strong> FR-LOAD-4
+<strong>Preconditions:</strong> Manifest contains 3 books.
+<strong>Steps:</strong> Inspect the topbar <code>&lt;select class="book-select"&gt;</code>.
+<strong>Expected:</strong> Three <code>&lt;option&gt;</code> elements present, labels match <code>project.title</code> of each book, currently loaded book is the selected option.</p>
+<h3 id="at-load-4-choosing-a-book-navigates-and-reloads"><strong>AT-LOAD-4:</strong> Choosing a book navigates and reloads</h3>
+<p><strong>Traces to:</strong> FR-LOAD-5
+<strong>Preconditions:</strong> Dashboard loaded with default book.
+<strong>Steps:</strong> Choose "Learning Python" from the selector.
+<strong>Expected:</strong>
+- URL updates to <code>…book-dashboard.html?book=learning-python</code>.
+- Page reloads (full document load, not SPA route).
+- H1 shows "Learning Python".</p>
+<h3 id="at-load-5-selector-hides-for-single-book-deployments"><strong>AT-LOAD-5:</strong> Selector hides for single-book deployments</h3>
+<p><strong>Traces to:</strong> FR-LOAD-6
+<strong>Preconditions:</strong> Temporarily edit <code>books.json</code> to contain a single entry, then reload.
+<strong>Steps:</strong> Look at the topbar.
+<strong>Expected:</strong> No <code>&lt;select&gt;</code> is rendered (the topbar shows only brand and action buttons).
+<strong>Cleanup:</strong> Restore <code>books.json</code> (or trigger a build to regenerate it).</p>
+<h3 id="at-load-6-unknown-slug-fails-loudly"><strong>AT-LOAD-6:</strong> Unknown slug fails loudly</h3>
+<p><strong>Traces to:</strong> NFR-PORT-2 (acceptable failure mode)
+<strong>Preconditions:</strong> No <code>book-data/no-such-book.json</code> file.
+<strong>Steps:</strong> Open <code>book-dashboard.html?book=no-such-book</code>.
+<strong>Expected:</strong> Network 404 on <code>no-such-book.json</code>. Dashboard does not render (root remains empty). Console shows the failed fetch. <em>This documents that v1 does not gracefully recover from a missing book — see C-1, NFR-PORT-2.</em></p>
+<hr />
+<h2 id="4-status-lifecycle">4. Status Lifecycle</h2>
+<h3 id="at-status-1-status-palette-is-visually-distinct"><strong>AT-STATUS-1:</strong> Status palette is visually distinct</h3>
+<p><strong>Traces to:</strong> FR-STATUS-3
+<strong>Preconditions:</strong> Dashboard loaded.
+<strong>Steps:</strong> Inspect the legend below the progress bar.
+<strong>Expected:</strong> Four legend items render, each with a different colored dot in the order Not started (gray), Drafted (amber), Reviewed (blue), Published (dark/green). All four are easily distinguishable on a typical monitor.</p>
+<h3 id="at-status-2-aggregate-rollup-all-published-case"><strong>AT-STATUS-2:</strong> Aggregate rollup — all-published case</h3>
+<p><strong>Traces to:</strong> FR-STATUS-2, helpers.jsx <code>sectionRollupStatus</code>
+<strong>Preconditions:</strong> A test status file where every child of <em>Chapter Content</em> is <code>published</code>.
+<strong>Steps:</strong> Load that book and inspect the <em>Chapters</em> segment color.
+<strong>Expected:</strong> Segment renders in the published (gray-900 / dark) color.</p>
+<h3 id="at-status-3-aggregate-rollup-all-not-started-case"><strong>AT-STATUS-3:</strong> Aggregate rollup — all-not-started case</h3>
+<p><strong>Traces to:</strong> FR-STATUS-2
+<strong>Preconditions:</strong> A test status file where every child of <em>MicroSims</em> is <code>not-started</code>.
+<strong>Steps:</strong> Load that book and inspect the <em>MicroSims</em> segment color.
+<strong>Expected:</strong> Segment renders in the gray-200 / not-started color.</p>
+<h3 id="at-status-4-aggregate-rollup-mixed-case"><strong>AT-STATUS-4:</strong> Aggregate rollup — mixed case</h3>
+<p><strong>Traces to:</strong> FR-STATUS-2
+<strong>Preconditions:</strong> Default Gen-AI book (chapters span all four statuses).
+<strong>Steps:</strong> Inspect the <em>Chapters</em> segment color.
+<strong>Expected:</strong> Segment renders in the drafted/in-progress (amber) color, since not all children share a single terminal status.</p>
+<hr />
+<h2 id="5-header">5. Header</h2>
+<h3 id="at-header-1-title-and-subtitle-render-from-project-metadata"><strong>AT-HEADER-1:</strong> Title and subtitle render from project metadata</h3>
+<p><strong>Traces to:</strong> FR-HEADER-1, FR-HEADER-2
+<strong>Preconditions:</strong> Default book loaded.
+<strong>Steps:</strong> Inspect the header block.
+<strong>Expected:</strong> H1 = <code>PROJECT.title</code>. Subtitle below = <code>PROJECT.subtitle</code>.</p>
+<h3 id="at-header-2-overall-percent-matches-manual-computation"><strong>AT-HEADER-2:</strong> Overall percent matches manual computation</h3>
+<p><strong>Traces to:</strong> FR-HEADER-3
+<strong>Preconditions:</strong> Default book loaded.
+<strong>Steps:</strong>
+1. In DevTools console, run:
+   <div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">SECTIONS</span><span class="p">.</span><span class="nx">reduce</span><span class="p">((</span><span class="nx">a</span><span class="p">,</span><span class="nx">s</span><span class="p">)=&gt;</span><span class="nx">a</span><span class="o">+</span><span class="nx">sectionTargetTokens</span><span class="p">(</span><span class="nx">s</span><span class="p">),</span><span class="mf">0</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">SECTIONS</span><span class="p">.</span><span class="nx">reduce</span><span class="p">((</span><span class="nx">a</span><span class="p">,</span><span class="nx">s</span><span class="p">)=&gt;</span><span class="nx">a</span><span class="o">+</span><span class="nx">sectionDoneTokens</span><span class="p">(</span><span class="nx">s</span><span class="p">),</span><span class="mf">0</span><span class="p">);</span>
+<span class="nb">Math</span><span class="p">.</span><span class="nx">round</span><span class="p">(</span><span class="nx">d</span><span class="o">/</span><span class="nx">t</span><span class="o">*</span><span class="mf">100</span><span class="p">);</span>
+</code></pre></div>
+2. Compare to the on-screen percent number.
+<strong>Expected:</strong> They match exactly.</p>
+<hr />
+<h2 id="6-progress-bar">6. Progress Bar</h2>
+<h3 id="at-prog-1-segment-widths-sum-to-100"><strong>AT-PROG-1:</strong> Segment widths sum to 100%</h3>
+<p><strong>Traces to:</strong> FR-PROG-1
+<strong>Preconditions:</strong> Default book loaded.
+<strong>Steps:</strong> Inspect the rendered segment widths in DevTools (the <code>--w</code> CSS variable on each <code>.seg</code>).
+<strong>Expected:</strong> Sum of <code>--w</code> values across all segments is 1.0 ± 0.001. Larger sections (e.g. <em>Chapters</em>) are visibly wider than smaller sections (e.g. <em>Course Description</em>).</p>
+<h3 id="at-prog-2-segment-fill-matches-sectionprogress"><strong>AT-PROG-2:</strong> Segment fill matches sectionProgress</h3>
+<p><strong>Traces to:</strong> FR-PROG-2
+<strong>Preconditions:</strong> Default book loaded.
+<strong>Steps:</strong> For three segments (one published, one drafted, one not-started), read the <code>--fill</code> style and compute <code>sectionProgress(s) * 100</code> in the console.
+<strong>Expected:</strong> Match within ±1% (rounding tolerance). For a drafted leaf with token data, hand-verify the blend: e.g. Gen-AI <em>Glossary</em> (drafted, 9.5K of 22K) → <code>0.6×0.45 + 0.4×(9500/22000)</code> ≈ 44%. Published leaves show exactly 100% regardless of <code>tokensDone</code>.</p>
+<h3 id="at-prog-6-phase-row-groups-consecutive-same-phase-segments"><strong>AT-PROG-6:</strong> Phase row groups consecutive same-phase segments</h3>
+<p><strong>Traces to:</strong> FR-PROG-7, CON-WS-7
+<strong>Preconditions:</strong> Default book loaded.
+<strong>Steps:</strong>
+1. Inspect the <code>.phase-row</code> above the progress track.
+2. Compare each <code>.phase-cell</code>'s <code>--w</code> to the sum of its member segments' <code>--w</code> values.
+3. Hover a truncated cell.
+<strong>Expected:</strong> One cell per contiguous phase run (P0–P7 in order, 8 cells for the default workflow). Cell widths equal the sum of member segment widths (within rounding). Narrow cells truncate but their tooltip shows <code>Phase &lt;n&gt; · &lt;name&gt;</code>.</p>
+<h3 id="at-prog-7-phase-separators-and-sliver-clickability"><strong>AT-PROG-7:</strong> Phase separators and sliver clickability</h3>
+<p><strong>Traces to:</strong> FR-PROG-8
+<strong>Preconditions:</strong> Default book loaded.
+<strong>Steps:</strong>
+1. Inspect the last segment of each phase except the final one for the <code>is-phase-end</code> class.
+2. Click the narrow <em>Scaffold</em> segment.
+3. Hover the <em>FAQ</em> segment.
+<strong>Expected:</strong> Phase-end segments render a visible boundary. The Scaffold segment is at least 10px wide and clicking it opens its Detail Panel. The FAQ tooltip ends with <code>· Gate: ≥ 30% of chapters written and glossary exists</code>.</p>
+<h3 id="at-prog-3-click-selects-click-again-deselects"><strong>AT-PROG-3:</strong> Click selects, click-again deselects</h3>
+<p><strong>Traces to:</strong> FR-PROG-4
+<strong>Preconditions:</strong> Default book loaded, no section selected.
+<strong>Steps:</strong>
+1. Click the <em>Chapters</em> segment.
+2. Verify the Detail Panel renders for <em>Chapters</em>.
+3. Click the <em>Chapters</em> segment again.
+<strong>Expected:</strong> After step 3, Overview Grid is shown (no section selected).</p>
+<h3 id="at-prog-4-segment-labels-mirror-segment-widths-and-selection"><strong>AT-PROG-4:</strong> Segment labels mirror segment widths and selection</h3>
+<p><strong>Traces to:</strong> FR-PROG-5
+<strong>Preconditions:</strong> Default book loaded.
+<strong>Steps:</strong>
+1. Note widths of each <code>.seg-label</code>.
+2. Click any label.
+<strong>Expected:</strong>
+- Each label width matches its segment width above (within rounding).
+- Clicking a label selects the corresponding section (same as clicking the segment).</p>
+<h3 id="at-prog-5-legend-lists-all-four-statuses"><strong>AT-PROG-5:</strong> Legend lists all four statuses</h3>
+<p><strong>Traces to:</strong> FR-PROG-6
+<strong>Preconditions:</strong> Default book loaded.
+<strong>Steps:</strong> Inspect the legend row.
+<strong>Expected:</strong> Four <code>.legend-item</code> entries with labels Not started, Drafted, Reviewed, Published.</p>
+<hr />
+<h2 id="7-summary-cards">7. Summary Cards</h2>
+<h3 id="at-summary-1-overall-card-shows-percent-and-tokens"><strong>AT-SUMMARY-1:</strong> Overall card shows percent and tokens</h3>
+<p><strong>Traces to:</strong> FR-SUMMARY-1
+<strong>Preconditions:</strong> Default book.
+<strong>Steps:</strong> Inspect Card 1.
+<strong>Expected:</strong> Number matches the header percent. Sub-line "X of Y tokens" uses <code>formatTokens</code> style (e.g. "342K of 1.2M").</p>
+<h3 id="at-summary-2-token-budget-card-hides-when-tokens-are-off"><strong>AT-SUMMARY-2:</strong> Token-budget card hides when tokens are off</h3>
+<p><strong>Traces to:</strong> FR-SUMMARY-2, FR-TWEAK-1
+<strong>Preconditions:</strong> Default book; tokens visible.
+<strong>Steps:</strong>
+1. Open Tweaks panel (or set <code>data-show-tokens="false"</code> on <code>&lt;html&gt;</code> via DevTools).
+2. Toggle "Show token estimates" off.
+<strong>Expected:</strong> The "Total token budget" card disappears (it has the <code>tokens-only</code> class).</p>
+<h3 id="at-summary-3-sessions-left-toggles-with-plan"><strong>AT-SUMMARY-3:</strong> Sessions-left toggles with plan</h3>
+<p><strong>Traces to:</strong> FR-SUMMARY-4, FR-TWEAK-3
+<strong>Preconditions:</strong> Default book, plan = pro.
+<strong>Steps:</strong>
+1. Note the "Five-hour sessions left" number.
+2. Click "Max" in the inline plan toggle on Card 4.
+<strong>Expected:</strong> The number drops (Max has a higher per-session budget so fewer sessions are needed).</p>
+<hr />
+<h2 id="8-overview-grid-and-detail-panel">8. Overview Grid and Detail Panel</h2>
+<h3 id="at-detail-1-overview-grid-is-the-default-view"><strong>AT-DETAIL-1:</strong> Overview Grid is the default view</h3>
+<p><strong>Traces to:</strong> FR-DETAIL-1
+<strong>Preconditions:</strong> Fresh page load with no section selected.
+<strong>Steps:</strong> Look at the area below the Run-Next-Task card.
+<strong>Expected:</strong> A grid of section tiles renders. One tile per entry in <code>SECTIONS</code>. Each tile has a name, a percentage, and a small bar.</p>
+<h3 id="at-detail-2-tile-click-selects-the-section"><strong>AT-DETAIL-2:</strong> Tile click selects the section</h3>
+<p><strong>Traces to:</strong> FR-DETAIL-2
+<strong>Preconditions:</strong> Overview Grid showing.
+<strong>Steps:</strong> Click the <em>Glossary</em> tile.
+<strong>Expected:</strong> Detail Panel renders for Glossary, breadcrumb shows "All sections / Glossary".</p>
+<h3 id="at-detail-3-leaf-detail-panel-renders-all-stats"><strong>AT-DETAIL-3:</strong> Leaf detail panel renders all stats</h3>
+<p><strong>Traces to:</strong> FR-DETAIL-3
+<strong>Preconditions:</strong> Default book.
+<strong>Steps:</strong> Click <em>Course Description</em>.
+<strong>Expected:</strong> Right-hand sidebar shows: Progress %, Tokens estimated, Tokens generated, Estimated cost, Last updated. Action row shows five buttons.</p>
+<h3 id="at-detail-4-aggregate-detail-panel-renders-status-counts-and-child-list"><strong>AT-DETAIL-4:</strong> Aggregate detail panel renders status counts and child list</h3>
+<p><strong>Traces to:</strong> FR-DETAIL-4
+<strong>Preconditions:</strong> Default book (15-chapter Gen-AI).
+<strong>Steps:</strong>
+1. Click the <em>Chapters</em> segment.
+2. Click "Show list" to expand.
+<strong>Expected:</strong>
+- Status counts row shows non-zero numbers totalling 15.
+- "15 items" label appears.
+- Expanding reveals 15 numbered rows ("01" through "15") each with title, token count, and status pill.</p>
+<h3 id="at-detail-5-switching-sections-collapses-child-list"><strong>AT-DETAIL-5:</strong> Switching sections collapses child list</h3>
+<p><strong>Traces to:</strong> FR-DETAIL-4 (<code>useEffect</code> on <code>section.id</code>)
+<strong>Preconditions:</strong> Detail Panel for Chapters open with child list expanded.
+<strong>Steps:</strong> Click the <em>MicroSims</em> segment.
+<strong>Expected:</strong> Detail Panel switches to MicroSims with child list collapsed.</p>
+<h3 id="at-detail-6-back-link-returns-to-overview-grid"><strong>AT-DETAIL-6:</strong> Back-link returns to Overview Grid</h3>
+<p><strong>Traces to:</strong> FR-DETAIL-3
+<strong>Preconditions:</strong> Any Detail Panel open.
+<strong>Steps:</strong> Click "All sections" in the breadcrumb.
+<strong>Expected:</strong> Overview Grid renders, no section selected.</p>
+<h3 id="at-detail-7-model-skill-gate-and-phase-rows-render"><strong>AT-DETAIL-7:</strong> Model, skill, gate, and phase rows render</h3>
+<p><strong>Traces to:</strong> FR-DETAIL-5
+<strong>Preconditions:</strong> Default book.
+<strong>Steps:</strong>
+1. Click the <em>MicroSims</em> segment.
+2. Inspect the header pills and the stats sidebar.
+3. Click the <em>Stories</em> segment and re-inspect.
+<strong>Expected:</strong>
+- MicroSims: an <strong>Opus</strong> badge beside the status pill; sidebar rows show <em>Phase</em> "P4 · Visualizations", <em>Recommended model</em> (Opus badge + <code>opus</code>), <em>Skill</em> <code>microsim-generator</code> in monospace, and <em>Quality gate</em> text.
+- Stories: a <strong>Sonnet 5</strong> badge plus an "Optional" pill; no <em>Quality gate</em> row (its gate is null).</p>
+<hr />
+<h2 id="9-run-next-task">9. Run Next Task</h2>
+<h3 id="at-next-1-card-surfaces-a-recommended-task"><strong>AT-NEXT-1:</strong> Card surfaces a recommended task</h3>
+<p><strong>Traces to:</strong> FR-NEXT-1, FR-NEXT-2
+<strong>Preconditions:</strong> Default book has at least one drafted item.
+<strong>Steps:</strong> Look at the Run-Next-Task card.
+<strong>Expected:</strong> Card shows a section name, a task title (a <code>drafted</code> item — Gen-AI's first drafted child is Chapter 7 "RLHF and Alignment"), a status pill, and a description preview.</p>
+<h3 id="at-next-2-priority-drafted-before-not-started"><strong>AT-NEXT-2:</strong> Priority — drafted before not-started</h3>
+<p><strong>Traces to:</strong> FR-NEXT-2
+<strong>Preconditions:</strong> A book with both drafted and not-started children.
+<strong>Steps:</strong> Run <code>pickNextTask()</code> in the console.
+<strong>Expected:</strong> Returned task has <code>status === "drafted"</code>, not <code>"not-started"</code>.</p>
+<h3 id="at-next-3-priority-section-order-tiebreaks"><strong>AT-NEXT-3:</strong> Priority — section order tiebreaks</h3>
+<p><strong>Traces to:</strong> FR-NEXT-2, DM-3
+<strong>Preconditions:</strong> Default book.
+<strong>Steps:</strong> Inspect <code>pickNextTask()</code> result.
+<strong>Expected:</strong> Within drafted items, the chosen task is the first one encountered in <code>SECTIONS</code> order (Chapter 7 in the Gen-AI book, since <em>chapter-content</em> precedes <em>microsims</em> in workflow).</p>
+<h3 id="at-next-4-all-published-shows-celebration"><strong>AT-NEXT-4:</strong> All-published shows celebration</h3>
+<p><strong>Traces to:</strong> FR-NEXT-3
+<strong>Preconditions:</strong> A test book where every section and every child is <code>published</code>.
+<strong>Steps:</strong> Load that book.
+<strong>Expected:</strong> Card shows "All tasks complete 🎉" and is not clickable.</p>
+<h3 id="at-next-5-modal-opens-with-cost-projections"><strong>AT-NEXT-5:</strong> Modal opens with cost projections</h3>
+<p><strong>Traces to:</strong> FR-NEXT-4
+<strong>Preconditions:</strong> Default book.
+<strong>Steps:</strong> Click the Run-Next-Task card.
+<strong>Expected:</strong> Modal renders with status pill, description, four stat cards (clock time, tokens this task, window remaining after, cost).</p>
+<h3 id="at-next-6-modal-closes-via-close-button-click-outside-escape"><strong>AT-NEXT-6:</strong> Modal closes via close button, click outside, Escape</h3>
+<p><strong>Traces to:</strong> FR-NEXT-5, NFR-A11Y-2, NFR-A11Y-3
+<strong>Preconditions:</strong> Modal open.
+<strong>Steps:</strong>
+1. Open modal, click the X button. Verify it closes.
+2. Re-open modal, click the dimmed area outside the panel. Verify it closes.
+3. Re-open modal, press <code>Escape</code>. Verify it closes.
+<strong>Expected:</strong> All three close paths work.</p>
+<h3 id="at-next-7-dependency-gate-blocks-not-started-downstream-steps"><strong>AT-NEXT-7:</strong> Dependency gate blocks not-started downstream steps</h3>
+<p><strong>Traces to:</strong> FR-NEXT-7
+<strong>Preconditions:</strong> Algebra book (<code>?book=algebra-book-status</code>) — chapters staged below 30% progress; FAQ/Quizzes/References all <code>not-started</code>.
+<strong>Steps:</strong>
+1. In console, run <code>sectionProgress(SECTIONS.find(s=&gt;s.id==='chapter-content'))</code> — confirm &lt; 0.3.
+2. Run <code>['faq','quiz','reference'].map(id =&gt; sectionEligible(SECTIONS.find(s=&gt;s.id===id)))</code>.
+3. Run <code>pickNextTask()</code>.
+<strong>Expected:</strong> Step 2 returns <code>[false, false, false]</code>. The picked task is never FAQ/Quizzes/References — it is a chapter or MicroSim already in flight. Glossary (drafted, i.e. started) remains eligible despite the same dependency.</p>
+<h3 id="at-next-8-optional-steps-recommended-last"><strong>AT-NEXT-8:</strong> Optional steps recommended last</h3>
+<p><strong>Traces to:</strong> FR-NEXT-8
+<strong>Preconditions:</strong> A test book where every required section/child is <code>published</code> and one optional section (e.g. Stories) is <code>not-started</code> with its dependencies satisfied.
+<strong>Steps:</strong> Run <code>pickNextTask()</code>.
+<strong>Expected:</strong> The optional section's task is returned (only once no required work is pending). The next-task card shows its model badge.</p>
+<hr />
+<h2 id="10-burn-tokens">10. Burn Tokens</h2>
+<h3 id="at-burn-1-rail-surfaces-a-burn-button"><strong>AT-BURN-1:</strong> Rail surfaces a Burn button</h3>
+<p><strong>Traces to:</strong> FR-BURN-1
+<strong>Preconditions:</strong> Default book.
+<strong>Steps:</strong> Scroll past the Detail Shell.
+<strong>Expected:</strong> "Got tokens to burn?" rail visible with a flame icon button labeled "Burn Tokens".</p>
+<h3 id="at-burn-2-modal-lists-every-pending-task"><strong>AT-BURN-2:</strong> Modal lists every pending task</h3>
+<p><strong>Traces to:</strong> FR-BURN-2
+<strong>Preconditions:</strong> Default book.
+<strong>Steps:</strong> Click "Burn Tokens".
+<strong>Expected:</strong>
+- Modal shows N rows where N equals the number of non-<code>published</code> items across all sections.
+- "Select all" checkbox is checked by default.
+- Each row shows section short name, title, token count, status pill.</p>
+<h3 id="at-burn-3-header-stats-render-correctly"><strong>AT-BURN-3:</strong> Header stats render correctly</h3>
+<p><strong>Traces to:</strong> FR-BURN-3
+<strong>Preconditions:</strong> Modal open.
+<strong>Steps:</strong> Inspect the three header stats.
+<strong>Expected:</strong> Window-resets-in clock counts down once per second, tokens-left-in-window matches <code>sessionBudget[plan] − 220000</code>, selected total matches sum of currently-checked rows.</p>
+<h3 id="at-burn-4-mode-selection-is-sticky-during-a-session"><strong>AT-BURN-4:</strong> Mode selection is sticky during a session</h3>
+<p><strong>Traces to:</strong> FR-BURN-4
+<strong>Preconditions:</strong> Modal open, mode = parallel.
+<strong>Steps:</strong> Click the Sequential radio.
+<strong>Expected:</strong> Mode switches to sequential, Sequential row gains <code>is-active</code> styling, Parallel row loses it.</p>
+<h3 id="at-burn-5-over-budget-warning"><strong>AT-BURN-5:</strong> Over-budget warning</h3>
+<p><strong>Traces to:</strong> FR-BURN-5
+<strong>Preconditions:</strong> Default book, modal open with all tasks selected.
+<strong>Steps:</strong> Inspect the footer (likely shows the warning since 220K is already used and the full pending workload exceeds remaining capacity for Pro).
+<strong>Expected:</strong> Warning text "⚠︎ Selected exceeds remaining window budget by …" appears with a dollar/token figure.</p>
+<h3 id="at-burn-6-parallel-burn-animation-completes-within-window"><strong>AT-BURN-6:</strong> Parallel burn animation completes within window</h3>
+<p><strong>Traces to:</strong> FR-BURN-6, FR-BURN-7, FR-BURN-8
+<strong>Preconditions:</strong> Modal open, parallel mode, two tasks selected.
+<strong>Steps:</strong>
+1. Click "Burn Now".
+2. Observe the row bars and footer.
+<strong>Expected:</strong>
+- Checkboxes and mode radios become disabled.
+- Both rows show animated progress bars filling roughly together.
+- Within ~14 seconds total, both rows reach "Done" and the modal switches to "done" state with "Run again" button visible.</p>
+<h3 id="at-burn-7-sequential-burn-runs-tasks-in-series"><strong>AT-BURN-7:</strong> Sequential burn runs tasks in series</h3>
+<p><strong>Traces to:</strong> FR-BURN-6
+<strong>Preconditions:</strong> Modal open, sequential mode, three tasks selected.
+<strong>Steps:</strong> Click "Burn Now" and watch.
+<strong>Expected:</strong> Task 1's bar fills before Task 2's starts. Task 3's starts only after Task 2 finishes. Total time roughly 12–24s.</p>
+<h3 id="at-burn-8-urgency-styling-under-30-minutes"><strong>AT-BURN-8:</strong> Urgency styling under 30 minutes</h3>
+<p><strong>Traces to:</strong> FR-BURN-9
+<strong>Preconditions:</strong> Edit <code>windowStartRef</code> initialization in <a href="../dashboard/burn.jsx">burn.jsx</a> to start <code>4 * 60 * 60 * 1000 + 35 * 60 * 1000</code> ago (4h35m elapsed → ~25min remaining).
+<strong>Steps:</strong> Reload, open Burn modal.
+<strong>Expected:</strong> Window-resets-in clock has the <code>is-urgent</code> class (red color).
+<strong>Cleanup:</strong> Revert the edit.</p>
+<h3 id="at-burn-9-modal-closes-via-all-three-paths"><strong>AT-BURN-9:</strong> Modal closes via all three paths</h3>
+<p><strong>Traces to:</strong> FR-BURN-10
+<strong>Preconditions:</strong> Modal open.
+<strong>Steps:</strong> Same as AT-NEXT-6 but for the Burn modal.
+<strong>Expected:</strong> All three close mechanisms work.</p>
+<hr />
+<h2 id="11-tweaks">11. Tweaks</h2>
+<h3 id="at-tweak-1-tokens-toggle-hides-cost-callouts"><strong>AT-TWEAK-1:</strong> Tokens toggle hides cost callouts</h3>
+<p><strong>Traces to:</strong> FR-TWEAK-1, FR-TWEAK-4
+<strong>Preconditions:</strong> Tokens visible.
+<strong>Steps:</strong> Toggle "Show token estimates" off via the Tweaks panel (or by setting <code>data-show-tokens="false"</code> on <code>&lt;html&gt;</code>).
+<strong>Expected:</strong> The "Total token budget" summary card, "Tokens estimated/generated/cost" stats in the detail sidebar, and "X tok" badges on tiles all disappear immediately. Toggling back restores them.</p>
+<h3 id="at-tweak-2-density-toggle-changes-spacing"><strong>AT-TWEAK-2:</strong> Density toggle changes spacing</h3>
+<p><strong>Traces to:</strong> FR-TWEAK-2, FR-TWEAK-4
+<strong>Preconditions:</strong> Density = comfy.
+<strong>Steps:</strong> Switch density to compact via the Tweaks panel.
+<strong>Expected:</strong> <code>&lt;html&gt;</code> gains <code>data-density="compact"</code>. Visual padding tightens (verify by comparing screenshots before and after).</p>
+<h3 id="at-tweak-3-plan-toggle-ripples-through-summary-card-and-modals"><strong>AT-TWEAK-3:</strong> Plan toggle ripples through summary card and modals</h3>
+<p><strong>Traces to:</strong> FR-TWEAK-3, FR-TWEAK-4
+<strong>Preconditions:</strong> Plan = pro.
+<strong>Steps:</strong>
+1. Note Card 4's sessions-left and the "Window total" line in the Run-Next-Task modal.
+2. Switch to Max via either the Tweaks panel or the inline Pro/Max toggle on Card 4.
+3. Re-open the Run-Next-Task modal.
+<strong>Expected:</strong> Sessions-left number drops; Run-Next-Task modal's window-total figure rises to <code>sessionBudget.max</code>.</p>
+<hr />
+<h2 id="12-data-model-and-loader">12. Data Model and Loader</h2>
+<h3 id="at-data-1-all-required-globals-are-set"><strong>AT-DATA-1:</strong> All required globals are set</h3>
+<p><strong>Traces to:</strong> DM-1
+<strong>Preconditions:</strong> Dashboard loaded.
+<strong>Steps:</strong> In console, evaluate <code>[!!WORKFLOW, !!PROJECT, !!STATUS_WEIGHT, !!STATUS_META, !!MODEL_META, !!PHASES, !!GATES, !!SECTIONS, !!BOOKS, !!CURRENT_BOOK]</code>.
+<strong>Expected:</strong> All ten values are <code>true</code>.</p>
+<h3 id="at-data-2-section-order-matches-workflow-order"><strong>AT-DATA-2:</strong> Section order matches workflow order</h3>
+<p><strong>Traces to:</strong> DM-3
+<strong>Preconditions:</strong> Default book.
+<strong>Steps:</strong> Compare <code>SECTIONS.map(s =&gt; s.id)</code> to <code>WORKFLOW.steps.map(s =&gt; s.id)</code>.
+<strong>Expected:</strong> Identical arrays.</p>
+<h3 id="at-data-3-missing-book-sections-default-to-safe-values"><strong>AT-DATA-3:</strong> Missing book sections default to safe values</h3>
+<p><strong>Traces to:</strong> CON-BS-2, DM-2
+<strong>Preconditions:</strong> Create <code>book-data/test-empty.json</code> with empty <code>sections: {}</code>. Add to manifest.
+<strong>Steps:</strong> Open <code>?book=test-empty</code>.
+<strong>Expected:</strong> Every leaf section in <code>SECTIONS</code> has <code>status: "not-started"</code>, <code>tokensTarget</code> equal to its step's <code>tokensTargetDefault</code>, <code>tokensDone: 0</code>; aggregates get empty <code>children: []</code>. Page renders without crashing. Overall percent shows <code>0%</code> (the default targets keep the denominator positive, so <code>NaN%</code> no longer occurs for workflow-conformant books).
+<strong>Cleanup:</strong> Remove the test file.</p>
+<h3 id="at-data-7-unknown-section-ids-warn-but-do-not-break"><strong>AT-DATA-7:</strong> Unknown section ids warn but do not break</h3>
+<p><strong>Traces to:</strong> CON-BS-1
+<strong>Preconditions:</strong> Create <code>book-data/test-unknown.json</code> copying a valid book plus an extra section <code>"bogus-step": { "status": "drafted", "tokensTarget": 1000, "tokensDone": 0 }</code>.
+<strong>Steps:</strong> Open <code>?book=test-unknown</code> with the console visible.
+<strong>Expected:</strong> A <code>console.warn</code> names <code>bogus-step</code> as matching no workflow step. The dashboard renders normally; the unknown section appears nowhere in the UI.
+<strong>Cleanup:</strong> Remove the test file.</p>
+<h3 id="at-data-4-child-ids-synthesize-from-prefix-n"><strong>AT-DATA-4:</strong> Child IDs synthesize from prefix + n</h3>
+<p><strong>Traces to:</strong> DM-2 (child id rule)
+<strong>Preconditions:</strong> Default book.
+<strong>Steps:</strong> In console, run <code>SECTIONS.find(s=&gt;s.id==='chapter-content').children[0].id</code>.
+<strong>Expected:</strong> <code>"ch-1"</code>.</p>
+<h3 id="at-data-5-status-weights-are-monotonic"><strong>AT-DATA-5:</strong> Status weights are monotonic</h3>
+<p><strong>Traces to:</strong> CON-WS-4
+<strong>Preconditions:</strong> Default workflow.
+<strong>Steps:</strong> Check <code>STATUS_WEIGHT["not-started"] &lt;= STATUS_WEIGHT.drafted &lt;= STATUS_WEIGHT.reviewed &lt;= STATUS_WEIGHT.published</code>.
+<strong>Expected:</strong> Holds (<code>0 &lt;= 0.45 &lt;= 0.80 &lt;= 1.0</code>).</p>
+<h3 id="at-data-6-dag-has-no-cycles"><strong>AT-DATA-6:</strong> DAG has no cycles</h3>
+<p><strong>Traces to:</strong> CON-WS-3
+<strong>Preconditions:</strong> Default workflow.
+<strong>Steps:</strong> Run a topological sort over <code>WORKFLOW.steps</code> using <code>dependsOn</code>. Confirm a valid linearization exists.
+<strong>Expected:</strong> Sort succeeds; every edge points from earlier-in-sort to later-in-sort.</p>
+<hr />
+<h2 id="13-url-state">13. URL State</h2>
+<h3 id="at-url-1-book-round-trips-through-reload"><strong>AT-URL-1:</strong> <code>?book=</code> round-trips through reload</h3>
+<p><strong>Traces to:</strong> FR-URL-1, FR-URL-3
+<strong>Preconditions:</strong> Bookmark <code>book-dashboard.html?book=algebra-book-status</code>.
+<strong>Steps:</strong> Open the bookmark in a fresh tab.
+<strong>Expected:</strong> Algebra Foundations renders. The selector preselects the Algebra option.</p>
+<h3 id="at-url-2-section-selection-is-not-in-the-url"><strong>AT-URL-2:</strong> Section selection is not in the URL</h3>
+<p><strong>Traces to:</strong> FR-URL-2
+<strong>Preconditions:</strong> Dashboard loaded, default book, no section selected.
+<strong>Steps:</strong>
+1. Click the <em>Glossary</em> segment.
+2. Inspect the URL.
+3. Reload.
+<strong>Expected:</strong> URL never gains a section param. After reload, no section is selected (Overview Grid shows).</p>
+<hr />
+<h2 id="14-build-pipeline-mkdocs-hook">14. Build Pipeline (MkDocs Hook)</h2>
+<h3 id="at-build-1-hook-regenerates-manifest-on-mkdocs-build"><strong>AT-BUILD-1:</strong> Hook regenerates manifest on <code>mkdocs build</code></h3>
+<p><strong>Traces to:</strong> FR-BUILD-1, FR-BUILD-2, FR-BUILD-3, NFR-OBS-1
+<strong>Preconditions:</strong> Hand-edit <code>docs/book-data/books.json</code> to a single bogus entry. Add a new file <code>docs/book-data/calculus-book-status.json</code> with <code>project.title: "Calculus Concepts"</code>.
+<strong>Steps:</strong> Run <code>mkdocs build</code> (or wait for <code>mkdocs serve</code> rebuild).
+<strong>Expected:</strong>
+- <code>books.json</code> now contains four entries sorted by filename.
+- The "Calculus Concepts" entry appears with <code>slug: "calculus-book-status"</code>.
+- The bogus entry from the hand edit is gone.
+- Build log contains a single "Regenerated books.json (4 books)" info line.
+<strong>Cleanup:</strong> Remove the calculus file. Trigger a rebuild.</p>
+<h3 id="at-build-2-hook-is-idempotent"><strong>AT-BUILD-2:</strong> Hook is idempotent</h3>
+<p><strong>Traces to:</strong> FR-BUILD-4
+<strong>Preconditions:</strong> Manifest is up to date.
+<strong>Steps:</strong>
+1. Note <code>docs/book-data/books.json</code> modification time.
+2. Run <code>mkdocs build</code> again with no source changes.
+3. Re-check the modification time.
+<strong>Expected:</strong> Modification time is unchanged.</p>
+<h3 id="at-build-3-hook-tolerates-missing-book-data-directory"><strong>AT-BUILD-3:</strong> Hook tolerates missing <code>book-data/</code> directory</h3>
+<p><strong>Traces to:</strong> FR-BUILD-1 (early-return)
+<strong>Preconditions:</strong> Temporarily rename <code>docs/book-data</code> to <code>docs/book-data.bak</code>.
+<strong>Steps:</strong> Run <code>mkdocs build</code>.
+<strong>Expected:</strong> Build succeeds without raising an exception (the hook silently no-ops).
+<strong>Cleanup:</strong> Rename back.</p>
+<h3 id="at-build-4-title-fallback-when-projecttitle-missing"><strong>AT-BUILD-4:</strong> Title fallback when <code>project.title</code> missing</h3>
+<p><strong>Traces to:</strong> FR-BUILD-3 (fallback clause)
+<strong>Preconditions:</strong> Create <code>docs/book-data/no-title.json</code> containing <code>{}</code>.
+<strong>Steps:</strong> Run <code>mkdocs build</code> and inspect <code>books.json</code>.
+<strong>Expected:</strong> A new entry <code>{ "slug": "no-title", "title": "no-title" }</code> appears (filename stem used as fallback).
+<strong>Cleanup:</strong> Remove the file.</p>
+<hr />
+<h2 id="15-non-functional">15. Non-Functional</h2>
+<h3 id="at-nfr-1-modal-semantics-meet-baseline"><strong>AT-NFR-1:</strong> Modal semantics meet baseline</h3>
+<p><strong>Traces to:</strong> NFR-A11Y-3
+<strong>Preconditions:</strong> Run-Next-Task or Burn modal open.
+<strong>Steps:</strong> Inspect the modal panel element.
+<strong>Expected:</strong> Element has <code>role="dialog"</code> and <code>aria-modal="true"</code>.</p>
+<h3 id="at-nfr-2-selector-is-keyboard-accessible"><strong>AT-NFR-2:</strong> Selector is keyboard-accessible</h3>
+<p><strong>Traces to:</strong> NFR-A11Y-1
+<strong>Preconditions:</strong> Dashboard loaded with selector visible.
+<strong>Steps:</strong> Tab to the selector, press space/down arrow to open, arrow-key to "Algebra Foundations", press Enter.
+<strong>Expected:</strong> Selector responds to keyboard exactly like a native HTML <code>&lt;select&gt;</code> and triggers a navigation.</p>
+<h3 id="at-nfr-3-cross-browser-parity"><strong>AT-NFR-3:</strong> Cross-browser parity</h3>
+<p><strong>Traces to:</strong> NFR-PORT-1
+<strong>Preconditions:</strong> Latest Chrome, Firefox, Safari installed.
+<strong>Steps:</strong> Run AT-SMOKE-1 in each browser.
+<strong>Expected:</strong> Identical rendering in all three (visual diffs limited to native form-control styling).</p>
+<h3 id="at-nfr-4-static-server-portability"><strong>AT-NFR-4:</strong> Static-server portability</h3>
+<p><strong>Traces to:</strong> NFR-PORT-2
+<strong>Preconditions:</strong> Run <code>python -m http.server</code> from the <code>docs/</code> directory.
+<strong>Steps:</strong> Open <code>http://localhost:8000/dashboard/book-dashboard.html</code>.
+<strong>Expected:</strong> Dashboard loads. Note: the URL relative paths still resolve because <code>book-data/</code> sits next to <code>dashboard/</code>.</p>
+<h3 id="at-nfr-5-sri-hashes-match"><strong>AT-NFR-5:</strong> SRI hashes match</h3>
+<p><strong>Traces to:</strong> NFR-DEP-1
+<strong>Preconditions:</strong> None.
+<strong>Steps:</strong> Inspect the three <code>&lt;script&gt;</code> tags in <code>book-dashboard.html</code> for <code>integrity</code> attributes.
+<strong>Expected:</strong> Each has an <code>integrity</code> attribute and a <code>crossorigin="anonymous"</code> attribute.</p>
+<hr />
+<h2 id="16-cost-budget-sanity-checks">16. Cost / Budget Sanity Checks</h2>
+<h3 id="at-cb-1-dollar-cost-matches-token-times-rate-formula"><strong>AT-CB-1:</strong> Dollar cost matches token-times-rate formula</h3>
+<p><strong>Traces to:</strong> CB-1
+<strong>Preconditions:</strong> Default book.
+<strong>Steps:</strong> Pick the <em>Course Description</em> detail panel; multiply <code>tokensTarget</code> by <code>PROJECT.costPerMTokens / 1_000_000</code>. Compare with the on-screen "Estimated cost" figure.
+<strong>Expected:</strong> Match (within rounding via <code>formatCost</code>).</p>
+<h3 id="at-cb-2-sessions-left-math-matches"><strong>AT-CB-2:</strong> Sessions-left math matches</h3>
+<p><strong>Traces to:</strong> CB-3, FR-SUMMARY-4
+<strong>Preconditions:</strong> Default book, plan = pro.
+<strong>Steps:</strong> In console, compute:
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">SECTIONS</span><span class="p">.</span><span class="nx">reduce</span><span class="p">((</span><span class="nx">a</span><span class="p">,</span><span class="nx">s</span><span class="p">)=&gt;</span><span class="nx">a</span><span class="o">+</span><span class="nx">sectionTargetTokens</span><span class="p">(</span><span class="nx">s</span><span class="p">),</span><span class="mf">0</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">SECTIONS</span><span class="p">.</span><span class="nx">reduce</span><span class="p">((</span><span class="nx">a</span><span class="p">,</span><span class="nx">s</span><span class="p">)=&gt;</span><span class="nx">a</span><span class="o">+</span><span class="nx">sectionDoneTokens</span><span class="p">(</span><span class="nx">s</span><span class="p">),</span><span class="mf">0</span><span class="p">);</span>
+<span class="nb">Math</span><span class="p">.</span><span class="nx">ceil</span><span class="p">((</span><span class="nx">t</span><span class="o">-</span><span class="nx">d</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nx">PROJECT</span><span class="p">.</span><span class="nx">sessionBudget</span><span class="p">.</span><span class="nx">pro</span><span class="p">);</span>
+</code></pre></div>
+<strong>Expected:</strong> Equals the number on Card 4 (or the rendered "&lt;1" if the result is 0).</p>
+<hr />
+<h2 id="17-status-scanner">17. Status Scanner</h2>
+<p>Automated coverage first: <code>python3 -m unittest discover src</code> MUST pass (empty repo, scaffold-only, mid-flight fixture, shape conformance, determinism, title fallbacks). The tests below are the hand-run complement.</p>
+<h3 id="at-scan-1-cli-contract-and-dry-run"><strong>AT-SCAN-1:</strong> CLI contract and dry run</h3>
+<p><strong>Traces to:</strong> FR-SCAN-1
+<strong>Preconditions:</strong> A textbook repo checkout (e.g. <code>~/Documents/ws/learning-python</code>).
+<strong>Steps:</strong> Run <code>python3 src/book-status-scanner.py ~/Documents/ws/learning-python --dry-run --verbose</code>.
+<strong>Expected:</strong> JSON prints to stdout (nothing written to <code>docs/book-data/</code>); stderr shows one evidence line per step (<code>[course-description] 2367 words -&gt; published</code> style). Exit code 0.</p>
+<h3 id="at-scan-2-determinism"><strong>AT-SCAN-2:</strong> Determinism</h3>
+<p><strong>Traces to:</strong> FR-SCAN-2
+<strong>Preconditions:</strong> Same repo, unchanged between runs.
+<strong>Steps:</strong> Run the dry-run twice, diff the outputs.
+<strong>Expected:</strong> Byte-identical.</p>
+<h3 id="at-scan-3-real-repo-plausibility"><strong>AT-SCAN-3:</strong> Real-repo plausibility</h3>
+<p><strong>Traces to:</strong> FR-SCAN-3, FR-SCAN-5, FR-SCAN-7
+<strong>Preconditions:</strong> <code>learning-python</code> checkout (deployed book, 38 chapters, 31 sims).
+<strong>Steps:</strong> Scan it and inspect the output.
+<strong>Expected:</strong> <code>chapter-content.countLabel</code> = "38 chapters" and <code>microsims.countLabel</code> = "31 simulations" (counts from disk, not from <code>book-metrics.json</code>); deployed artifacts reach <code>published</code>; section keys exactly match the 15 workflow step ids in order.</p>
+<h3 id="at-scan-4-written-output-feeds-the-dashboard"><strong>AT-SCAN-4:</strong> Written output feeds the dashboard</h3>
+<p><strong>Traces to:</strong> FR-SCAN-7, FR-SCAN-8, FR-BUILD-1
+<strong>Preconditions:</strong> <code>mkdocs serve</code> running.
+<strong>Steps:</strong>
+1. Run the scanner without <code>--dry-run</code> against a repo whose slug is new to <code>book-data/</code>.
+2. Wait for the serve rebuild.
+3. Open the dashboard and pick the new book from the selector.
+<strong>Expected:</strong> The scanner wrote only <code>&lt;slug&gt;.json</code>; the hook (not the scanner) added the manifest entry; the book renders with no console warnings.
+<strong>Cleanup:</strong> Remove the test file; let the hook regenerate the manifest.</p>
+<h3 id="at-scan-5-emptynear-empty-repo-degrades-gracefully"><strong>AT-SCAN-5:</strong> Empty/near-empty repo degrades gracefully</h3>
+<p><strong>Traces to:</strong> FR-SCAN-3, FR-SCAN-4
+<strong>Preconditions:</strong> An empty temp directory.
+<strong>Steps:</strong> Run the scanner against it with <code>--dry-run</code>.
+<strong>Expected:</strong> A warning that <code>mkdocs.yml</code> is missing; every leaf <code>not-started</code>; aggregates have empty children; valid JSON output.</p>
+<h3 id="at-scan-6-workflowdetector-drift-fails-loudly"><strong>AT-SCAN-6:</strong> Workflow/detector drift fails loudly</h3>
+<p><strong>Traces to:</strong> FR-SCAN-4
+<strong>Preconditions:</strong> Temporarily add a step <code>{"id": "bogus-step", ...}</code> to <code>workflow-steps.json</code>.
+<strong>Steps:</strong> Run the scanner.
+<strong>Expected:</strong> It exits non-zero naming <code>bogus-step</code> as lacking a detector; nothing is written.
+<strong>Cleanup:</strong> Revert the workflow file.</p>
+<hr />
+<h2 id="18-test-execution-checklist">18. Test Execution Checklist</h2>
+<p>For a release candidate, the reviewer runs every test in this plan and records pass/fail in a tracking sheet. A release ships only when:</p>
+<ul>
+<li>All <strong>AT-SMOKE-</strong>* tests pass.</li>
+<li>All <strong>AT-LOAD-</strong><em> and </em><em>AT-DATA-</em>** tests pass (correctness of the data model).</li>
+<li>All <strong>AT-BUILD-</strong>* tests pass (the manifest pipeline is reliable).</li>
+<li>The scanner unit suite (<code>python3 -m unittest discover src</code>) passes and <strong>AT-SCAN-1/3/4</strong> pass (real data reaches the dashboard).</li>
+<li>All <strong>AT-NFR-A11Y-</strong>* tests pass.</li>
+<li>The combined fail count of all other tests is zero, OR each failure has an open issue with a target fix release.</li>
+</ul>
+<p>A failing test that is <strong>not</strong> traceable to a numbered requirement in <a href="../dashboard-specification/">dashboard-specification.md</a> is removed from this plan, not "fixed".</p>
+<hr />
+<h2 id="19-change-log">19. Change Log</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Author</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Draft v1</td>
+<td>2026-05-06</td>
+<td>Claude (per Dan's request)</td>
+<td>Initial plan covering every numbered requirement in spec v1.</td>
+</tr>
+<tr>
+<td>Draft v2</td>
+<td>2026-07-12</td>
+<td>Claude (per Dan's request)</td>
+<td>Synced to spec v2: 14-step /ibook-aligned workflow (teachers-guide removed), phase row tests (AT-PROG-6/7), blend expectations (AT-PROG-2), model/skill/gate detail test (AT-DETAIL-7), gating + optional-last tests (AT-NEXT-7/8), new globals (AT-DATA-1), tokensTargetDefault expectations (AT-DATA-3), unknown-id warning (AT-DATA-7), new §17 scanner tests (AT-SCAN-1..6), local base URL corrected to the site root.</td>
+</tr>
+<tr>
+<td>Draft v2.1</td>
+<td>2026-07-12</td>
+<td>Claude (per Dan's request)</td>
+<td>Teacher's Guide restored as required step 12 of 15 (it is produced by book-installer's instructors-guide feature). AT-DATA-7's unknown-id fixture renamed to <code>bogus-step</code> since <code>teachers-guide</code> is a known id again; AT-SCAN-3 count updated.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.top", "toc.follow", "content.code.copy"], "search": "../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.83f73b43.min.js"></script>
+      
+    
+  </body>
+</html>

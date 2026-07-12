@@ -13,6 +13,10 @@
       
       
       
+        <link rel="prev" href="../dashboard/book-dashboard.html">
+      
+      
+        <link rel="next" href="../acceptance-test-plan/">
       
       
       <link rel="icon" href="../assets/images/favicon.png">
@@ -20,7 +24,7 @@
     
     
       
-        <title>Book Progress Dashboard — Specification - Book Progress Dashboard</title>
+        <title>Specification - Book Progress Dashboard</title>
       
     
     
@@ -98,7 +102,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Book Progress Dashboard — Specification
+              Specification
             
           </span>
         </div>
@@ -216,6 +220,350 @@
   
   <span class="md-ellipsis">
     Dashboard
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Specification
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Specification
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-purpose-and-goals" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Purpose and Goals
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-stakeholders-and-user-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Stakeholders and User Roles
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-glossary" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Glossary
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-architecture-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Architecture Overview
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-data-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Data Model
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Data Model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-workflow-stepsjson-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 workflow-steps.json schema
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-book-status-file-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 Book status file schema
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-booksjson-manifest-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 books.json manifest schema
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-data-merge-dm-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4 Data merge — DM-* requirements
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-functional-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Functional Requirements
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Functional Requirements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-status-lifecycle-fr-status-" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 Status Lifecycle (FR-STATUS-*)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-book-loading-and-selection-fr-load-" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 Book Loading and Selection (FR-LOAD-*)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-header-title-and-overall-progress-fr-header-" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3 Header — Title and Overall Progress (FR-HEADER-*)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-progress-bar-fr-prog-" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4 Progress Bar (FR-PROG-*)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-summary-cards-fr-summary-" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.5 Summary Cards (FR-SUMMARY-*)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-overview-grid-and-detail-panel-fr-detail-" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.6 Overview Grid and Detail Panel (FR-DETAIL-*)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#67-run-next-task-fr-next-" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.7 Run Next Task (FR-NEXT-*)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#68-burn-tokens-fr-burn-" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.8 Burn Tokens (FR-BURN-*)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#69-tweaks-panel-fr-tweak-" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.9 Tweaks Panel (FR-TWEAK-*)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#610-url-state-fr-url-" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.10 URL State (FR-URL-*)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#611-build-pipeline-fr-build-" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.11 Build Pipeline (FR-BUILD-*)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#612-status-scanner-fr-scan-" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.12 Status Scanner (FR-SCAN-*)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-non-functional-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Non-Functional Requirements
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-cost-budget-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Cost / Budget Model
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Constraints
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-non-goals-explicit-exclusions" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Non-Goals (Explicit Exclusions)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-dependencies-and-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Dependencies and References
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-change-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. Change Log
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acceptance-test-plan/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Acceptance Test Plan
   </span>
   
 
@@ -446,6 +794,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#612-status-scanner-fr-scan-" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.12 Status Scanner (FR-SCAN-*)
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -521,8 +878,8 @@
 
 
 <h1 id="book-progress-dashboard-specification">Book Progress Dashboard — Specification</h1>
-<p><strong>Status:</strong> Draft v1
-<strong>Audience:</strong> Engineers extending the dashboard, reviewers evaluating fitness for purpose, and authors of the <a href="acceptance-test-plan.md">acceptance-test-plan.md</a>.
+<p><strong>Status:</strong> Draft v2
+<strong>Audience:</strong> Engineers extending the dashboard, reviewers evaluating fitness for purpose, and authors of the <a href="../acceptance-test-plan/">acceptance-test-plan.md</a>.
 <strong>Implementation under specification:</strong> <a href="dashboard/">docs/dashboard/</a> (React 18 + Babel-standalone single-page app).</p>
 <p>This is a specification-driven design (SDD) document. Every behavior the dashboard must exhibit is captured here as a numbered requirement that can be traced to a test in the acceptance plan. If the implementation and this document disagree, fix the one that is wrong — they are intended to stay in lockstep.</p>
 <hr />
@@ -589,7 +946,7 @@
 </tr>
 <tr>
 <td><strong>Aggregate section</strong></td>
-<td>A section with a <code>children</code> array (e.g. <em>Chapters</em>, <em>Microsims</em>). Its progress and status roll up from its children.</td>
+<td>A section with a <code>children</code> array (e.g. <em>Chapters</em>, <em>MicroSims</em>). Its progress and status roll up from its children.</td>
 </tr>
 <tr>
 <td><strong>Leaf section</strong></td>
@@ -615,6 +972,26 @@
 <td><strong>Burn</strong></td>
 <td>A bulk run of every pending task, used to spend remaining window tokens before they expire.</td>
 </tr>
+<tr>
+<td><strong>Phase</strong></td>
+<td>One of the eight /ibook runbook phases (0 Foundation … 7 Publish &amp; announce). Every step carries a <code>phase</code> number; consecutive steps sharing a phase are grouped in the UI.</td>
+</tr>
+<tr>
+<td><strong>Gate</strong></td>
+<td>The quality condition from the /ibook runbook that must pass before a step's output is trusted (e.g. <em>Quality score ≥ 85</em>). Descriptive text on the step; the machine-enforced part is <code>gates.minDependencyProgress</code> (see FR-NEXT-7).</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>The recommended Claude model for a step: <code>sonnet-5</code> for every step except MicroSims, which recommends <code>opus</code> (unversioned).</td>
+</tr>
+<tr>
+<td><strong>Optional step</strong></td>
+<td>A step marked <code>optional: true</code> (Chapter Images, Stories). Enrichment — never recommended while required work is pending.</td>
+</tr>
+<tr>
+<td><strong>Scanner</strong></td>
+<td><a href="https://github.com/dmccreary/book-dashboard/blob/main/src/book-status-scanner.py">src/book-status-scanner.py</a> — a deterministic Python script that scans a real textbook repo and emits a book status file. See §6.12.</td>
+</tr>
 </tbody>
 </table>
 <hr />
@@ -639,6 +1016,14 @@
                                               │  sync_books_     │
                                               │  manifest.py     │
                                               └──────────────────┘
+
+  ┌─────────────────────────────┐   scans    ┌────────────────────────────┐
+  │ src/book-status-scanner.py  │◀───────────│ a real textbook repo       │
+  │ (deterministic, stdlib)     │            │ (mkdocs.yml, docs/…)       │
+  └──────────────┬──────────────┘            └────────────────────────────┘
+                 │ writes
+                 ▼
+       docs/book-data/&lt;slug&gt;.json
 </code></pre></div>
 <p>The dashboard runs entirely client-side. There is no backend. Data is read from three JSON files at startup, merged into the legacy globals (<code>window.SECTIONS</code>, <code>window.PROJECT</code>, <code>window.STATUS_WEIGHT</code>, <code>window.STATUS_META</code>), and React mounts only after <code>window.DATA_READY</code> resolves.</p>
 <hr />
@@ -648,27 +1033,40 @@
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;constants&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">&quot;statusWeight&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;&lt;status&gt;&quot;</span><span class="p">:</span><span class="w"> </span><span class="err">&lt;</span><span class="mf">0..1</span><span class="err">&gt;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;statusMeta&quot;</span><span class="p">:</span><span class="w">   </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;&lt;status&gt;&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;label&quot;</span><span class="p">:</span><span class="w"> </span><span class="err">s</span><span class="kc">tr</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;dot&quot;</span><span class="p">:</span><span class="w"> </span><span class="err">cssVar</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;fg&quot;</span><span class="p">:</span><span class="w"> </span><span class="err">cssVar</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;bg&quot;</span><span class="p">:</span><span class="w"> </span><span class="err">cssVar</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="nt">&quot;statusMeta&quot;</span><span class="p">:</span><span class="w">   </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;&lt;status&gt;&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;label&quot;</span><span class="p">:</span><span class="w"> </span><span class="err">s</span><span class="kc">tr</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;dot&quot;</span><span class="p">:</span><span class="w"> </span><span class="err">cssVar</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;fg&quot;</span><span class="p">:</span><span class="w"> </span><span class="err">cssVar</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;bg&quot;</span><span class="p">:</span><span class="w"> </span><span class="err">cssVar</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;modelMeta&quot;</span><span class="p">:</span><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;&lt;model&gt;&quot;</span><span class="p">:</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;label&quot;</span><span class="p">:</span><span class="w"> </span><span class="err">s</span><span class="kc">tr</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;modelId&quot;</span><span class="p">:</span><span class="w"> </span><span class="err">s</span><span class="kc">tr</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;phases&quot;</span><span class="p">:</span><span class="w">       </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;&lt;0..7&gt;&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Phase display name&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;gates&quot;</span><span class="p">:</span><span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;minDependencyProgress&quot;</span><span class="p">:</span><span class="w"> </span><span class="err">&lt;</span><span class="mf">0..1</span><span class="err">&gt;</span><span class="w"> </span><span class="p">}</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">&quot;steps&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w">              </span><span class="s2">&quot;kebab-case-id&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w">            </span><span class="s2">&quot;Display name&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;short&quot;</span><span class="p">:</span><span class="w">           </span><span class="s2">&quot;Short label for narrow space&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w">     </span><span class="s2">&quot;1-3 sentence description&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;dependsOn&quot;</span><span class="p">:</span><span class="w">       </span><span class="p">[</span><span class="s2">&quot;id-of-prerequisite-step&quot;</span><span class="p">,</span><span class="w"> </span><span class="err">...</span><span class="p">],</span>
-<span class="w">      </span><span class="nt">&quot;childIdPrefix&quot;</span><span class="p">:</span><span class="w">   </span><span class="s2">&quot;ch&quot;</span><span class="w"> </span><span class="err">|</span><span class="w"> </span><span class="s2">&quot;sim&quot;</span><span class="w"> </span><span class="err">|</span><span class="w"> </span><span class="err">&lt;abse</span><span class="kc">nt</span><span class="w"> </span><span class="kc">f</span><span class="err">or</span><span class="w"> </span><span class="err">lea</span><span class="kc">f</span><span class="w"> </span><span class="err">s</span><span class="kc">te</span><span class="err">ps&gt;</span>
+<span class="w">      </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w">                  </span><span class="s2">&quot;kebab-case-id&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w">                </span><span class="s2">&quot;Display name&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;short&quot;</span><span class="p">:</span><span class="w">               </span><span class="s2">&quot;Short label for narrow space&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w">         </span><span class="s2">&quot;1-3 sentence description&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;phase&quot;</span><span class="p">:</span><span class="w">               </span><span class="err">&lt;</span><span class="mf">0..7</span><span class="err">&gt;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;dependsOn&quot;</span><span class="p">:</span><span class="w">           </span><span class="p">[</span><span class="s2">&quot;id-of-prerequisite-step&quot;</span><span class="p">,</span><span class="w"> </span><span class="err">...</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">&quot;childIdPrefix&quot;</span><span class="p">:</span><span class="w">       </span><span class="s2">&quot;ch&quot;</span><span class="w"> </span><span class="err">|</span><span class="w"> </span><span class="s2">&quot;sim&quot;</span><span class="w"> </span><span class="err">|</span><span class="w"> </span><span class="err">&lt;abse</span><span class="kc">nt</span><span class="w"> </span><span class="kc">f</span><span class="err">or</span><span class="w"> </span><span class="err">lea</span><span class="kc">f</span><span class="w"> </span><span class="err">s</span><span class="kc">te</span><span class="err">ps&gt;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;skill&quot;</span><span class="p">:</span><span class="w">               </span><span class="s2">&quot;name of the Claude skill that performs this step&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;model&quot;</span><span class="p">:</span><span class="w">               </span><span class="s2">&quot;sonnet-5&quot;</span><span class="w"> </span><span class="err">|</span><span class="w"> </span><span class="s2">&quot;opus&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;gate&quot;</span><span class="p">:</span><span class="w">                </span><span class="s2">&quot;human-readable quality gate&quot;</span><span class="w"> </span><span class="err">|</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;optional&quot;</span><span class="p">:</span><span class="w">            </span><span class="kc">true</span><span class="w"> </span><span class="err">|</span><span class="w"> </span><span class="err">&lt;abse</span><span class="kc">nt</span><span class="w"> </span><span class="kc">f</span><span class="err">or</span><span class="w"> </span><span class="err">required</span><span class="w"> </span><span class="err">s</span><span class="kc">te</span><span class="err">ps&gt;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;tokensTargetDefault&quot;</span><span class="p">:</span><span class="w"> </span><span class="err">&lt;i</span><span class="kc">nt</span><span class="err">&gt;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>
+<p>The 15 steps mirror the /ibook runbook plus the instructor's-guide feature: scaffold, course-description, learning-graph, chapter-structure, chapter-content (aggregate <code>ch</code>), chapter-images (optional), microsims (aggregate <code>sim</code>), glossary, faq, quiz, reference, teachers-guide, book-metrics, publish, stories (optional). The teachers-guide step is produced by book-installer's <code>instructors-guide</code> feature, which writes <code>docs/teachers-guide/index.md</code> (or <code>docs/instructors-guide/index.md</code> for college-level books).</p>
 <p><strong>Constraints (CON-WS-*):</strong>
 - <strong>CON-WS-1:</strong> Every <code>id</code> MUST be unique within <code>steps</code>.
 - <strong>CON-WS-2:</strong> Every entry in <code>dependsOn</code> MUST refer to another step's <code>id</code> in the same file.
 - <strong>CON-WS-3:</strong> The set of <code>dependsOn</code> edges MUST form a DAG (no cycles).
 - <strong>CON-WS-4:</strong> <code>statusWeight</code> MUST contain exactly the four keys <code>not-started</code>, <code>drafted</code>, <code>reviewed</code>, <code>published</code>, with values in <code>[0,1]</code> monotonically non-decreasing in that order.
 - <strong>CON-WS-5:</strong> <code>statusMeta</code> MUST contain entries for the same four keys.
-- <strong>CON-WS-6:</strong> Steps with <code>childIdPrefix</code> are aggregate; steps without are leaf. The book status file MUST match this shape (see CON-BS-3).</p>
+- <strong>CON-WS-6:</strong> Steps with <code>childIdPrefix</code> are aggregate; steps without are leaf. The book status file MUST match this shape (see CON-BS-3).
+- <strong>CON-WS-7:</strong> <code>phase</code> values MUST be non-decreasing in step order, so that consecutive steps sharing a phase form contiguous groups (the phase row depends on this).
+- <strong>CON-WS-8:</strong> Every step's <code>model</code> MUST be a key of <code>constants.modelMeta</code>.
+- <strong>CON-WS-9:</strong> <code>gate</code> is descriptive text for humans (tooltips, detail panel). The only machine-enforced gating is <code>gates.minDependencyProgress</code> (FR-NEXT-7).</p>
 <h3 id="52-book-status-file-schema">5.2 Book status file schema</h3>
 <p>One file per book, at <code>docs/book-data/&lt;slug&gt;.json</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
@@ -696,8 +1094,9 @@
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
+<p>Status files can be written by hand (demo/mock books) or generated by the scanner (§6.12); the dashboard cannot tell the difference and does not need to.</p>
 <p><strong>Constraints (CON-BS-*):</strong>
-- <strong>CON-BS-1:</strong> Every <code>&lt;step-id&gt;</code> key in <code>sections</code> MUST be the <code>id</code> of a step in <code>workflow-steps.json</code>. Unknown ids are ignored by the loader.
+- <strong>CON-BS-1:</strong> Every <code>&lt;step-id&gt;</code> key in <code>sections</code> MUST be the <code>id</code> of a step in <code>workflow-steps.json</code>. Unknown ids are ignored by the loader, which logs a <code>console.warn</code> naming the offending id.
 - <strong>CON-BS-2:</strong> Steps that exist in workflow but are missing from <code>sections</code> default to <code>status: "not-started"</code>, <code>tokensTarget: 0</code>, <code>tokensDone: 0</code> (see DM-2).
 - <strong>CON-BS-3:</strong> A section entry's shape MUST match its workflow step's kind: leaf step → leaf shape, aggregate step → aggregate shape.
 - <strong>CON-BS-4:</strong> <code>tokensDone &lt;= tokensTarget</code> SHOULD hold. The UI does not crash if violated, but <code>Math.round((done/target)*100)</code> may exceed 100.
@@ -715,19 +1114,22 @@
 <li><code>window.PROJECT</code> — <code>&lt;book&gt;.project</code></li>
 <li><code>window.STATUS_WEIGHT</code> — <code>workflow.constants.statusWeight</code></li>
 <li><code>window.STATUS_META</code> — <code>workflow.constants.statusMeta</code></li>
+<li><code>window.MODEL_META</code> — <code>workflow.constants.modelMeta</code></li>
+<li><code>window.PHASES</code> — <code>workflow.constants.phases</code></li>
+<li><code>window.GATES</code> — <code>workflow.constants.gates</code></li>
 <li><code>window.SECTIONS</code> — the merged array (see DM-2)</li>
 <li><code>window.BOOKS</code> — the manifest array</li>
 <li><code>window.CURRENT_BOOK</code> — the slug currently loaded</li>
 </ul>
 <p><strong>DM-2 (Merged section shape):</strong> For each <code>step</code> in <code>workflow.steps</code>, <code>SECTIONS</code> MUST contain a corresponding entry built as follows:</p>
 <ul>
-<li>Always: <code>{ id, name, short, description }</code> from the workflow step.</li>
+<li>Always: <code>{ id, name, short, description, phase, dependsOn, skill, model, gate, optional }</code> from the workflow step (<code>gate</code> normalized to <code>null</code>, <code>optional</code> to boolean).</li>
 <li>If <code>step.childIdPrefix</code> is present:</li>
 <li><code>countLabel</code> ← book status <code>countLabel</code> (or <code>undefined</code>)</li>
 <li><code>children</code> ← book status children, each augmented with <code>id: \</code>${step.childIdPrefix}-${c.n}``</li>
 <li>Else (leaf):</li>
 <li><code>status</code> ← book status <code>status</code> or <code>"not-started"</code></li>
-<li><code>tokensTarget</code> ← book status <code>tokensTarget</code> or <code>0</code></li>
+<li><code>tokensTarget</code> ← book status <code>tokensTarget</code>, else <code>step.tokensTargetDefault</code>, else <code>0</code></li>
 <li><code>tokensDone</code> ← book status <code>tokensDone</code> or <code>0</code></li>
 </ul>
 <p><strong>DM-3 (Section order):</strong> <code>SECTIONS</code> MUST preserve the order of <code>workflow.steps</code>. The progress bar, overview grid, and next-task prioritization all depend on this order.</p>
@@ -787,11 +1189,19 @@
 <p>A horizontal segmented bar where each segment is one section.</p>
 <ul>
 <li><strong>FR-PROG-1:</strong> Segment widths MUST be proportional to <code>sectionTargetTokens(s) / Σ sectionTargetTokens</code>. Larger sections get wider segments.</li>
-<li><strong>FR-PROG-2:</strong> Each segment's fill MUST be <code>Math.round(sectionProgress(s) * 100)%</code>, where <code>sectionProgress</code> is defined in <a href="../dashboard/helpers.jsx">helpers.jsx</a>.</li>
+<li><strong>FR-PROG-2:</strong> Each segment's fill MUST be <code>Math.round(sectionProgress(s) * 100)%</code>, where <code>sectionProgress</code> is defined in <a href="../dashboard/helpers.jsx">helpers.jsx</a>:</li>
+<li>Aggregate sections: token-weighted mean of <code>statusWeight</code> across children.</li>
+<li>Leaf sections with <code>tokensTarget &gt; 0</code>: <code>published</code> is pinned to <code>1.0</code>; otherwise
+    <div class="highlight"><pre><span></span><code>min(1, 0.6 × statusWeight[status] + 0.4 × min(1, tokensDone / tokensTarget))
+</code></pre></div>
+    — biased to lifecycle status, nudged by tokens actually written.</li>
+<li>Leaf sections without token data: <code>statusWeight[status]</code>.</li>
 <li><strong>FR-PROG-3:</strong> Each segment's color comes from <code>sectionRollupStatus(s)</code> per FR-STATUS-2 / FR-STATUS-3.</li>
 <li><strong>FR-PROG-4:</strong> Clicking a segment MUST select that section (open the detail panel). Clicking the already-selected segment MUST deselect.</li>
 <li><strong>FR-PROG-5:</strong> A row of segment labels (using <code>s.short</code>) MUST appear directly below the bar with the same widths and selection behavior.</li>
 <li><strong>FR-PROG-6:</strong> A legend MUST list all four statuses with their colored dots.</li>
+<li><strong>FR-PROG-7 (Phase row):</strong> A row of phase labels MUST render above the track, one cell per contiguous run of same-<code>phase</code> sections, sized to the summed widths of its sections and labeled <code>P&lt;n&gt; &lt;phase name&gt;</code> from <code>PHASES</code>. Cells whose width cannot fit the label MAY truncate; the full name MUST remain available as a tooltip.</li>
+<li><strong>FR-PROG-8 (Phase separators and slivers):</strong> The last segment of each phase except the final one MUST carry a visible phase-boundary separator. Every segment MUST have a minimum rendered width (≥ 10px) so tiny steps (e.g. Scaffold) stay clickable. Segment tooltips MUST append <code>· Gate: &lt;gate&gt;</code> for gated steps.</li>
 </ul>
 <h3 id="65-summary-cards-fr-summary-">6.5 Summary Cards (FR-SUMMARY-*)</h3>
 <p>Four cards below the progress bar:</p>
@@ -816,19 +1226,24 @@
 <li>Status counts row (Published / Reviewed / Drafted / To do)</li>
 <li>"{N} items" with an expand toggle</li>
 <li>When expanded: numbered child rows with title, token count, and status pill</li>
+<li><strong>FR-DETAIL-5:</strong> The Detail Panel MUST additionally show, for every section:</li>
+<li>A model badge (from <code>MODEL_META[section.model]</code>) beside the status pill, plus an "Optional" pill for optional steps</li>
+<li>Sidebar rows: <em>Phase</em> (<code>P&lt;n&gt; · &lt;phase name&gt;</code>), <em>Recommended model</em> (badge + <code>modelId</code>), <em>Skill</em> (the skill name in monospace), and <em>Quality gate</em> (<code>section.gate</code>, row omitted when null)</li>
 </ul>
 <h3 id="67-run-next-task-fr-next-">6.7 Run Next Task (FR-NEXT-*)</h3>
 <ul>
 <li><strong>FR-NEXT-1:</strong> The dashboard MUST surface a "Run next task" card prominently (between the summary strip and the detail shell).</li>
-<li><strong>FR-NEXT-2:</strong> The recommended task is selected by <code>pickNextTask()</code> in <a href="../dashboard/next-task.jsx">next-task.jsx</a>, which prioritizes:</li>
+<li><strong>FR-NEXT-2:</strong> The recommended task is selected by <code>pickNextTask()</code> in <a href="../dashboard/next-task.jsx">next-task.jsx</a>, which — among <em>eligible</em> sections (FR-NEXT-7) — prioritizes:</li>
 <li><code>drafted</code> items first (need review / completion polish)</li>
 <li><code>not-started</code> items next</li>
 <li>Within a tier, the first item encountered in section order (DM-3)</li>
 <li><code>published</code> items are never recommended</li>
 <li><strong>FR-NEXT-3:</strong> If every section and every child is <code>published</code>, the card MUST show "All tasks complete 🎉" instead of being clickable.</li>
-<li><strong>FR-NEXT-4:</strong> Clicking the card opens a modal with: status pill, full description, estimated clock time, tokens for this task, window-remaining-after, dollar cost, and a mini-bar visualizing this task's chunk of the session window.</li>
+<li><strong>FR-NEXT-4:</strong> Clicking the card opens a modal with: status pill, model badge, full description, the owning skill (<code>Run with the &lt;skill&gt; skill · &lt;model label&gt;</code>, plus the gate when present), estimated clock time, tokens for this task, window-remaining-after, dollar cost, and a mini-bar visualizing this task's chunk of the session window.</li>
 <li><strong>FR-NEXT-5:</strong> The modal MUST close on click outside, on the close button, and on <code>Escape</code>.</li>
 <li><strong>FR-NEXT-6:</strong> The "Run task" button in the modal is a placeholder action in v1 — clicking it dismisses the modal.</li>
+<li><strong>FR-NEXT-7 (Dependency gate):</strong> A section that has not started (leaf <code>not-started</code>, or aggregate with every child <code>not-started</code>) is <em>eligible</em> only when every section in its <code>dependsOn</code> has <code>sectionProgress ≥ GATES.minDependencyProgress</code> (0.3). Sections with work already in flight are always eligible. This implements runbook gates like "FAQ waits for ≥ 30% of chapters" generically.</li>
+<li><strong>FR-NEXT-8 (Optional last):</strong> Sections with <code>optional: true</code> are only scanned when no required section yields a task. The next-task card MUST also show the task's model badge.</li>
 </ul>
 <h3 id="68-burn-tokens-fr-burn-">6.8 Burn Tokens (FR-BURN-*)</h3>
 <ul>
@@ -864,6 +1279,19 @@
 <li><strong>FR-BUILD-3:</strong> Each manifest entry's <code>title</code> MUST be the <code>project.title</code> from that book's status file; if missing, the filename stem is used as a fallback.</li>
 <li><strong>FR-BUILD-4:</strong> The hook MUST be idempotent: a run that produces identical content MUST NOT modify the file (avoiding spurious git diffs).</li>
 </ul>
+<h3 id="612-status-scanner-fr-scan-">6.12 Status Scanner (FR-SCAN-*)</h3>
+<p><a href="https://github.com/dmccreary/book-dashboard/blob/main/src/book-status-scanner.py">src/book-status-scanner.py</a> turns a real intelligent-textbook repo into a book status file.</p>
+<ul>
+<li><strong>FR-SCAN-1 (CLI contract):</strong> <code>python3 src/book-status-scanner.py &lt;repo&gt; [--slug] [--title] [--out DIR] [--dry-run] [--verbose]</code>. Defaults: slug = repo directory name, title = <code>site_name</code> from the book's <code>mkdocs.yml</code> (else the directory name), out = this repo's <code>docs/book-data/</code>. <code>--dry-run</code> prints the JSON to stdout and writes nothing; <code>--verbose</code> prints per-step detection evidence to stderr.</li>
+<li><strong>FR-SCAN-2 (Deterministic):</strong> The scanner MUST be deterministic — Python stdlib only, no LLM calls, no network. Two consecutive runs against an unchanged repo MUST produce byte-identical output.</li>
+<li><strong>FR-SCAN-3 (Status mapping):</strong> Statuses derive from evidence on disk: artifact exists → <code>drafted</code>; named size/completeness thresholds pass → <code>reviewed</code>; reviewed + repo has a <code>gh-pages</code> branch → <code>published</code>. All thresholds are named constants at the top of the script. The mapping's limits (word counts approximate LLM-judged gates; "published" literally means deployed) MUST be documented in the module docstring.</li>
+<li><strong>FR-SCAN-4 (Workflow-driven):</strong> The scanner MUST read <code>workflow-steps.json</code> as its source of truth for step ids, aggregate kinds, and <code>tokensTargetDefault</code>, and MUST refuse to run if any workflow step lacks a registered detector.</li>
+<li><strong>FR-SCAN-5 (Structure from disk):</strong> Chapter and MicroSim children MUST be enumerated from the filesystem (<code>docs/chapters/*/index.md</code>, <code>docs/sims/*/main.html</code>), never from <code>book-metrics.json</code>, whose counts can be stale. Metrics MAY supply counts the filesystem can't cheaply provide (glossary terms, FAQ count).</li>
+<li><strong>FR-SCAN-6 (Token heuristic):</strong> For prose artifacts, <code>tokensDone ≈ round(words × 1.33)</code> capped at the target, with <code>tokensTarget = max(measured, tokensTargetDefault)</code>; for non-prose artifacts, <code>tokensDone = round(target × statusWeight[status])</code>.</li>
+<li><strong>FR-SCAN-7 (Output shape):</strong> The emitted JSON MUST validate against §5.2: sections keyed by workflow step ids in workflow order, leaf/aggregate shapes matching CON-BS-3, <code>countLabel</code> of the form "N chapters" / "N simulations".</li>
+<li><strong>FR-SCAN-8 (Manifest untouched):</strong> The scanner writes only <code>docs/book-data/&lt;slug&gt;.json</code>. The manifest is regenerated by the MkDocs hook on the next build (FR-BUILD-1); the scanner MUST NOT write <code>books.json</code> and MUST NOT interact with any running <code>mkdocs serve</code> process.</li>
+</ul>
+<p>Unit tests live in <a href="https://github.com/dmccreary/book-dashboard/blob/main/src/test_book_status_scanner.py">src/test_book_status_scanner.py</a> (<code>python3 -m unittest discover src</code>).</p>
 <hr />
 <h2 id="7-non-functional-requirements">7. Non-Functional Requirements</h2>
 <table>
@@ -930,6 +1358,7 @@
 <li><strong>C-4:</strong> The dashboard supports exactly one book at a time per page load. Multi-book overlays are out of scope.</li>
 <li><strong>C-5:</strong> "Last updated" timestamps in the Detail Panel are placeholder text in v1.</li>
 <li><strong>C-6:</strong> No authentication, no multi-user editing, no real-time collaboration. The dashboard is a read-only view of static data.</li>
+<li><strong>C-7:</strong> The status scanner is deterministic: Python stdlib only, no LLM calls, no network access. Judgment-based status upgrades (a human deciding something is truly "reviewed") are out of its scope — hand-edit the status file or improve the thresholds instead.</li>
 </ul>
 <hr />
 <h2 id="10-non-goals-explicit-exclusions">10. Non-Goals (Explicit Exclusions)</h2>
@@ -950,7 +1379,7 @@
 <li><strong>React 18.3.1</strong> + <strong>react-dom 18.3.1</strong> via unpkg with SRI.</li>
 <li><strong>@babel/standalone 7.29.0</strong> via unpkg with SRI.</li>
 <li><strong>MkDocs Material</strong> (host theme — irrelevant to dashboard internals, but the dashboard ships inside an MkDocs site).</li>
-<li>Schemas above link the spec to the implementation files. When a schema field is renamed, <a href="../dashboard/data.js">data.js</a> and the <a href="acceptance-test-plan.md">acceptance-test-plan.md</a> MUST be updated in the same change.</li>
+<li>Schemas above link the spec to the implementation files. When a schema field is renamed, <a href="../dashboard/data.js">data.js</a> and the <a href="../acceptance-test-plan/">acceptance-test-plan.md</a> MUST be updated in the same change.</li>
 </ul>
 <hr />
 <h2 id="12-change-log">12. Change Log</h2>
@@ -969,6 +1398,18 @@
 <td>2026-05-06</td>
 <td>Claude (per Dan's request)</td>
 <td>Initial specification capturing the v1 implementation.</td>
+</tr>
+<tr>
+<td>Draft v2</td>
+<td>2026-07-12</td>
+<td>Claude (per Dan's request)</td>
+<td>Aligned the workflow model to the /ibook runbook (14 steps with phase/skill/model/gate/optional/tokensTargetDefault; CON-WS-7..9). Loader passthrough + new globals (DM-1/DM-2) and unknown-id warning (CON-BS-1). Leaf progress blend formula (FR-PROG-2), phase row and separators (FR-PROG-7/8), model/skill/gate detail rows (FR-DETAIL-5), dependency-gated + optional-last next-task (FR-NEXT-7/8). New §6.12 status scanner (FR-SCAN-1..8) and constraint C-7.</td>
+</tr>
+<tr>
+<td>Draft v2.1</td>
+<td>2026-07-12</td>
+<td>Claude (per Dan's request)</td>
+<td>Teacher's Guide restored as a required Phase-5 step (15 steps total). It was dropped in v2 on the mistaken belief no skill produces it; book-installer's instructors-guide feature writes <code>docs/teachers-guide/index.md</code> (or <code>docs/instructors-guide/</code>). Scanner gained a matching detector.</td>
 </tr>
 </tbody>
 </table>

@@ -2,8 +2,28 @@
 function ProgressBar({ sections, selectedId, onSelect }) {
   const totalTokens = sections.reduce((a, s) => a + sectionTargetTokens(s), 0);
 
+  // group consecutive sections that share a phase (workflow order keeps phases contiguous)
+  const phaseGroups = [];
+  sections.forEach(s => {
+    const w = sectionTargetTokens(s) / totalTokens;
+    const last = phaseGroups[phaseGroups.length - 1];
+    if (last && last.phase === s.phase) { last.w += w; last.lastId = s.id; }
+    else phaseGroups.push({ phase: s.phase, w, lastId: s.id });
+  });
+  const phaseEndIds = new Set(phaseGroups.slice(0, -1).map(g => g.lastId));
+
   return (
     <div className="progress">
+      <div className="phase-row">
+        {phaseGroups.map(g => (
+          <div key={g.phase} className="phase-cell" style={{ "--w": g.w }}
+            title={`Phase ${g.phase} · ${PHASES[g.phase]}`}>
+            <span className="phase-num">P{g.phase}</span>
+            <span className="phase-name">{PHASES[g.phase]}</span>
+          </div>
+        ))}
+      </div>
+
       <div className="progress-track" role="tablist">
         {sections.map(s => {
           const w = sectionTargetTokens(s) / totalTokens;
@@ -12,11 +32,11 @@ function ProgressBar({ sections, selectedId, onSelect }) {
           return (
             <button
               key={s.id}
-              className={"seg" + (selectedId === s.id ? " is-selected" : "")}
+              className={"seg" + (selectedId === s.id ? " is-selected" : "") + (phaseEndIds.has(s.id) ? " is-phase-end" : "")}
               data-status={status}
               style={{ "--w": w, "--fill": fill + "%" }}
               onClick={() => onSelect(s.id)}
-              title={`${s.name} — ${fill}%`}
+              title={`${s.name} — ${fill}%` + (s.gate ? ` · Gate: ${s.gate}` : "")}
             >
               <div className="seg-fill"></div>
             </button>
@@ -164,8 +184,10 @@ function DetailPanel({ section, onBack }) {
           {section.countLabel && <span className="count-pill">{section.countLabel}</span>}
         </h2>
 
-        <div style={{marginBottom: 18}}>
+        <div style={{marginBottom: 18, display: "flex", gap: 8, alignItems: "center"}}>
           <StatusPill status={status} />
+          <ModelBadge model={section.model} />
+          {section.optional && <span className="optional-pill">Optional</span>}
         </div>
 
         <p className="detail-desc">{section.description}</p>
@@ -245,6 +267,29 @@ function DetailPanel({ section, onBack }) {
             <div className="stat-value">{cost}</div>
             <div className="stat-sub">at ${PROJECT.costPerMTokens} / M output tokens</div>
           </div>
+
+          <div>
+            <div className="stat-label">Phase</div>
+            <div className="stat-value" style={{fontSize: 14}}>P{section.phase} · {PHASES[section.phase]}</div>
+          </div>
+
+          <div>
+            <div className="stat-label">Recommended model</div>
+            <div className="stat-value" style={{fontSize: 14}}><ModelBadge model={section.model} /></div>
+            <div className="stat-sub">{MODEL_META[section.model] && MODEL_META[section.model].modelId}</div>
+          </div>
+
+          <div>
+            <div className="stat-label">Skill</div>
+            <div className="stat-value" style={{fontSize: 14}}><code className="skill-name">{section.skill}</code></div>
+          </div>
+
+          {section.gate && (
+            <div>
+              <div className="stat-label">Quality gate</div>
+              <div className="stat-sub" style={{marginTop: 4}}>{section.gate}</div>
+            </div>
+          )}
 
           <div>
             <div className="stat-label">Last updated</div>
