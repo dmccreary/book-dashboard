@@ -10,6 +10,9 @@ theme:
     - toc.follow
     - content.code.copy
 
+hooks:
+  - mkdocs-hooks/sync_books_manifest.py
+
 markdown_extensions:
   - attr_list
   - md_in_html
@@ -20,6 +23,8 @@ markdown_extensions:
 nav:
   - Home: index.md
   - Dashboard: dashboard/book-dashboard.html
+  - Specification: dashboard-specification.md
+  - Acceptance Test Plan: acceptance-test-plan.md
 
 extra:
   schema: https://dmccreary.github.io/intelligent-textbooks/ns/textbook/v1
