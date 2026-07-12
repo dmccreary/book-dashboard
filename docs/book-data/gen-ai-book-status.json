@@ -10,6 +10,11 @@
     }
   },
   "sections": {
+    "scaffold": {
+      "status": "published",
+      "tokensTarget": 2000,
+      "tokensDone": 2000
+    },
     "course-description": {
       "status": "published",
       "tokensTarget": 4000,
@@ -125,9 +130,19 @@
       "tokensTarget": 36000,
       "tokensDone": 0
     },
-    "teachers-guide": {
+    "chapter-images": {
+      "status": "drafted",
+      "tokensTarget": 8000,
+      "tokensDone": 3000
+    },
+    "book-metrics": {
       "status": "not-started",
-      "tokensTarget": 48000,
+      "tokensTarget": 2000,
+      "tokensDone": 0
+    },
+    "publish": {
+      "status": "not-started",
+      "tokensTarget": 10000,
       "tokensDone": 0
     }
   }
