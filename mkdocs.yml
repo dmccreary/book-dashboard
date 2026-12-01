@@ -1,17 +1,40 @@
 site_name: Book Progress Dashboard
 site_description: A React-based dashboard for tracking book-writing progress
 site_author: Dan McCreary
+site_url: https://dmccreary.github.io/book-dashboard/
 docs_dir: docs
 
 theme:
   name: material
+  # `variant: classic` tells Zensical to render the Material-for-MkDocs look;
+  # mkdocs-material itself ignores this key (harmless under the old builder).
+  variant: classic
+  # overrides/main.html extends base.html's extrahead block for the social
+  # preview meta tags (see docs/TODO.md for why page `image:` frontmatter
+  # doesn't exist in this repo yet, so the override is currently a no-op).
+  custom_dir: overrides
   features:
     - navigation.top
     - toc.follow
     - content.code.copy
 
+# `mkdocs-hooks/sync_books_manifest.py` regenerates docs/book-data/books.json
+# from the *.json status files in that directory on every `mkdocs build`.
+# Zensical does not run `hooks:` at all (unsupported by design), so this
+# hook — unlike a social-preview override — has no Zensical equivalent and
+# simply never runs under `zensical build`. See docs/TODO.md: books.json is
+# correct as committed today, but will silently go stale the next time a
+# book-data/*.json file is added or removed, once Zensical is the repo's
+# production builder.
+#
+# `mkdocs-hooks/mkdocs_serve_warning.py` is the sanctioned MkDocs-only guard:
+# it warns on `mkdocs serve` that production now builds with Zensical, and
+# flags the books.json staleness risk above. It stays silent on `mkdocs
+# build`, so `mkdocs build --strict` is unaffected, and Zensical never loads
+# `hooks:` entries at all, so it's a no-op there too.
 hooks:
   - mkdocs-hooks/sync_books_manifest.py
+  - mkdocs-hooks/mkdocs_serve_warning.py
 
 markdown_extensions:
   - attr_list
@@ -25,6 +48,17 @@ nav:
   - Dashboard: dashboard/book-dashboard.html
   - Specification: dashboard-specification.md
   - Acceptance Test Plan: acceptance-test-plan.md
+
+# Exclude scratch/TODO files from build/search/sitemap. Globs are
+# substring-match (`**/*TODO*.md`), not prefix-anchored, per the fleet
+# rollout lesson that a prefix-only `**/TODO.md` glob misses variants like
+# `kit-TODO.md`.
+exclude_docs: |
+  **/*image-prompt*.md
+  **/*image-prompts*.md
+  **/*cover-prompt*.md
+  **/*cover-image-prompt*.md
+  **/*TODO*.md
 
 extra:
   schema: https://dmccreary.github.io/intelligent-textbooks/ns/textbook/v1
